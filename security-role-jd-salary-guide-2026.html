@@ -449,6 +449,10 @@
       box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
     }
 
+    .role-card[hidden] {
+      display: none;
+    }
+
     .role-card[data-family="defend"] { border-top-color: var(--teal); }
     .role-card[data-family="build"] { border-top-color: var(--blue); }
     .role-card[data-family="assure"] { border-top-color: var(--green); }
@@ -983,11 +987,11 @@
       </div>
 
       <div class="filters" role="group" aria-label="職種フィルタ">
-        <button class="filter-button is-active" type="button" data-filter="all">すべて</button>
-        <button class="filter-button" type="button" data-filter="defend">守る・検知</button>
-        <button class="filter-button" type="button" data-filter="build">作る・設計</button>
-        <button class="filter-button" type="button" data-filter="assure">確かめる・統制</button>
-        <button class="filter-button" type="button" data-filter="lead">率いる</button>
+        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button class="filter-button" type="button" data-filter="defend" aria-pressed="false">守る・検知</button>
+        <button class="filter-button" type="button" data-filter="build" aria-pressed="false">作る・設計</button>
+        <button class="filter-button" type="button" data-filter="assure" aria-pressed="false">確かめる・統制</button>
+        <button class="filter-button" type="button" data-filter="lead" aria-pressed="false">率いる</button>
       </div>
 
       <div class="search-row">
@@ -1564,6 +1568,7 @@
     const searchInput = document.getElementById("roleSearch");
     const roleCount = document.getElementById("roleCount");
     const searchStatus = document.getElementById("searchStatus");
+    const roleGrid = document.getElementById("roleGrid");
     let activeFilter = "all";
 
     function normalize(value) {
@@ -1583,17 +1588,22 @@
         if (isVisible) visible += 1;
       });
 
-      const text = `${visible}件表示`;
+      const text = visible === 0 ? "該当なし" : `${visible}件表示`;
       roleCount.textContent = visible + "件";
       searchStatus.textContent = text;
     }
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
-        buttons.forEach((item) => item.classList.remove("is-active"));
+        buttons.forEach((item) => {
+          item.classList.remove("is-active");
+          item.setAttribute("aria-pressed", "false");
+        });
         button.classList.add("is-active");
+        button.setAttribute("aria-pressed", "true");
         activeFilter = button.dataset.filter;
         updateCards();
+        roleGrid.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
