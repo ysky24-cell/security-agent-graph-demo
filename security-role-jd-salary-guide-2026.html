@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>セキュリティ職種別JD・技能・年収レンジガイド 2026</title>
+  <meta name="description" content="これからセキュリティを学ぶ人、情報処理安全確保支援士を受ける人向けの職種別JD、技能、年収レンジの学習資料。">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #5c687a;
+      --line: #d9e1ea;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --green: #208053;
+      --orange: #c66a1d;
+      --red: #b42318;
+      --soft-blue: #eaf1ff;
+      --soft-teal: #e6f5f3;
+      --soft-green: #e9f7ef;
+      --soft-orange: #fff1df;
+      --soft-red: #fff0ed;
+      --shadow: 0 14px 32px rgba(17, 24, 39, 0.08);
+      --radius: 8px;
+      font-family: "Yu Gothic", "Meiryo", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: #174ea6;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0)),
+        linear-gradient(135deg, var(--teal), var(--blue));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: #314158;
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(12, 31, 51, 0.94), rgba(12, 31, 51, 0.66)),
+        #0c1f33;
+      color: #fff;
+      border-bottom: 1px solid #14324f;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: 36px;
+      align-items: center;
+      padding: 58px 0 46px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #1d6f67;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: #9fe6de;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 780px;
+      margin: 20px 0 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .action {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius);
+      padding: 9px 13px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .action.primary {
+      border-color: transparent;
+      background: #ffffff;
+      color: #0c1f33;
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.16rem;
+      line-height: 1.45;
+    }
+
+    .signal-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .signal-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .signal-list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .signal-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .signal-icon.defend { background: var(--teal); }
+    .signal-icon.build { background: var(--blue); }
+    .signal-icon.assure { background: var(--green); }
+    .signal-icon.lead { background: var(--orange); }
+
+    .signal-title {
+      margin: 0;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .signal-text {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    main {
+      padding: 28px 0 64px;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(260px, 0.22fr);
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+
+    .section-lead {
+      max-width: 840px;
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .source-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: right;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
+    }
+
+    .metric-label {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .metric-value {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.1;
+      font-weight: 900;
+    }
+
+    .metric-caption {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .note-panel {
+      display: grid;
+      grid-template-columns: 0.7fr 0.3fr;
+      gap: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .note-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .note-panel strong {
+      color: var(--ink);
+    }
+
+    .mini-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-pill {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 10px;
+      color: #324256;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: #324256;
+      padding: 7px 12px;
+      font-weight: 800;
+    }
+
+    .filter-button.is-active {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+      color: #174ea6;
+      box-shadow: inset 0 -2px 0 var(--blue);
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .search-row input {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 12px;
+    }
+
+    .search-status {
+      min-width: 7.4rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .role-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
+    }
+
+    .role-card[data-family="defend"] { border-top-color: var(--teal); }
+    .role-card[data-family="build"] { border-top-color: var(--blue); }
+    .role-card[data-family="assure"] { border-top-color: var(--green); }
+    .role-card[data-family="lead"] { border-top-color: var(--orange); }
+
+    .role-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .role-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .role-family {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      padding: 3px 9px;
+      background: var(--soft-blue);
+      color: #174ea6;
+      font-size: 0.78rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .role-card[data-family="defend"] .role-family {
+      background: var(--soft-teal);
+      color: #09645d;
+    }
+
+    .role-card[data-family="assure"] .role-family {
+      background: var(--soft-green);
+      color: #17613d;
+    }
+
+    .role-card[data-family="lead"] .role-family {
+      background: var(--soft-orange);
+      color: #9a4d11;
+    }
+
+    .role-mission {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .salary-band {
+      display: grid;
+      gap: 8px;
+      padding: 2px 0 0;
+    }
+
+    .salary-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .salary-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .salary-value {
+      color: #101828;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .bar {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: #e7edf5;
+      overflow: hidden;
+    }
+
+    .bar span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--w);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--blue));
+    }
+
+    .role-card[data-family="assure"] .bar span {
+      background: linear-gradient(90deg, var(--green), var(--teal));
+    }
+
+    .role-card[data-family="lead"] .bar span {
+      background: linear-gradient(90deg, var(--orange), var(--red));
+    }
+
+    .role-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .detail-block {
+      border-top: 1px solid var(--line);
+      padding: 12px 0 0;
+    }
+
+    .detail-label {
+      margin: 0 0 6px;
+      color: #40526a;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .detail-block ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .riss-link {
+      margin: 0;
+      color: #40526a;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .table-shell {
+      overflow-x: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #25344a;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .weight {
+      display: inline-flex;
+      min-width: 38px;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 2px 8px;
+      background: var(--soft-teal);
+      color: #09645d;
+      font-weight: 900;
+    }
+
+    .weight.mid {
+      background: var(--soft-orange);
+      color: #9a4d11;
+    }
+
+    .weight.low {
+      background: #eef2f7;
+      color: #526174;
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .path-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.04);
+    }
+
+    .path-step {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      border-radius: var(--radius);
+      background: var(--soft-blue);
+      color: #174ea6;
+      padding: 4px 10px;
+      font-weight: 900;
+    }
+
+    .path-card:nth-child(2) .path-step {
+      background: var(--soft-teal);
+      color: #09645d;
+    }
+
+    .path-card:nth-child(3) .path-step {
+      background: var(--soft-orange);
+      color: #9a4d11;
+    }
+
+    .path-card ul {
+      margin: 12px 0 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .artifact {
+      min-height: 168px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .artifact p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .callout {
+      background: #fff8ed;
+      border: 1px solid #f7c98e;
+      border-left: 6px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .callout p {
+      margin: 0;
+      color: #5c3a17;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .source-list li {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      color: var(--muted);
+    }
+
+    .source-list strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .footnote {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-head,
+      .note-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .source-note {
+        text-align: left;
+      }
+
+      .summary-grid,
+      .artifact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .role-grid,
+      .path-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .hero-grid {
+        padding: 42px 0 34px;
+      }
+
+      .summary-grid,
+      .artifact-grid,
+      .role-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .role-head,
+      .salary-top,
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+
+      .salary-value,
+      .search-status {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .topbar,
+      .filters,
+      .search-row {
+        display: none;
+      }
+
+      .hero {
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .lead,
+      .hero .eyebrow {
+        color: var(--muted);
+      }
+
+      .hero-grid,
+      .section-head,
+      .note-panel,
+      .role-grid,
+      .path-grid,
+      .artifact-grid,
+      .summary-grid {
+        display: block;
+      }
+
+      .metric,
+      .role-card,
+      .path-card,
+      .artifact,
+      .table-shell,
+      .hero-panel {
+        break-inside: avoid;
+        box-shadow: none;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="セキュリティ職種別JDガイド">
+        <span class="brand-mark"></span>
+        <span>Security JD Guide 2026</span>
+      </a>
+      <nav class="nav" aria-label="ページ内ナビゲーション">
+        <a href="#riss">支援士との関係</a>
+        <a href="#roles">職種別JD</a>
+        <a href="#skills">技能マトリクス</a>
+        <a href="#path">学習計画</a>
+        <a href="#sources">出典</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">For learners and RISS candidates</p>
+        <h1>セキュリティ職種別JD・技能・年収レンジガイド</h1>
+        <p class="lead">これからセキュリティを学ぶ人、情報処理安全確保支援士を受ける人が「どの職種を目指すと、どんな仕事をし、どの技能が必要で、どの程度の年収帯を想定するか」を一枚で比較できる資料です。</p>
+        <div class="hero-actions">
+          <a class="action primary" href="#roles">職種別JDを見る</a>
+          <a class="action" href="#path">90日学習計画へ</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="職種分類の概要">
+        <h2>最初に押さえる4分類</h2>
+        <ul class="signal-list">
+          <li>
+            <span class="signal-icon defend">D</span>
+            <div>
+              <p class="signal-title">守る・検知する</p>
+              <p class="signal-text">SOC、CSIRT、運用改善。ログと証跡から状況を判断する。</p>
+            </div>
+          </li>
+          <li>
+            <span class="signal-icon build">B</span>
+            <div>
+              <p class="signal-title">作る・設計する</p>
+              <p class="signal-text">Cloud、IAM、AppSec、Product Security。安全な仕組みを実装する。</p>
+            </div>
+          </li>
+          <li>
+            <span class="signal-icon assure">A</span>
+            <div>
+              <p class="signal-title">確かめる・統制する</p>
+              <p class="signal-text">診断、GRC、監査、ガバナンス。リスクと管理策を説明可能にする。</p>
+            </div>
+          </li>
+          <li>
+            <span class="signal-icon lead">L</span>
+            <div>
+              <p class="signal-title">率いる・意思決定する</p>
+              <p class="signal-text">Security Architect、Manager、CISO候補。方針、例外、優先順位を決める。</p>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section aria-labelledby="market-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Market Baseline</p>
+          <h2 id="market-title">年収は「職種名」よりも、責任範囲と専門性で跳ねる</h2>
+          <p class="section-lead">公開データでは、技術系IT全体の平均年収は469万円、セキュリティコンサルタント／アナリストは649万円、セキュリティエンジニアは497万円です。ここにクラウド、アプリ開発、重大インシデント対応、経営報告、外資・コンサル単価が乗るとレンジは上がります。</p>
+        </div>
+        <p class="source-note">基準日: 2026-06-17<br>日本の正社員市場を想定</p>
+      </div>
+
+      <div class="summary-grid" aria-label="市場データの要約">
+        <div class="metric">
+          <p class="metric-label">技術系 IT/通信 平均</p>
+          <p class="metric-value">469万円</p>
+          <p class="metric-caption">doda 2025年版。IT職種全体の土台。</p>
+        </div>
+        <div class="metric">
+          <p class="metric-label">セキュリティコンサル/アナリスト</p>
+          <p class="metric-value">649万円</p>
+          <p class="metric-caption">IT/通信職種内で2位。30代666万円、40代975万円。</p>
+        </div>
+        <div class="metric">
+          <p class="metric-label">セキュリティエンジニア</p>
+          <p class="metric-value">497万円</p>
+          <p class="metric-caption">脆弱性診断/ネットワークセキュリティを含む区分。</p>
+        </div>
+        <div class="metric">
+          <p class="metric-label">上位責任の目安</p>
+          <p class="metric-value">700万+</p>
+          <p class="metric-caption">PM、アーキテクト、マネージャ、専門コンサルで上振れ。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="riss" aria-labelledby="riss-title">
+      <div class="note-panel">
+        <div>
+          <p class="eyebrow">RISS Positioning</p>
+          <h2 id="riss-title">支援士は「職種名」ではなく、横断的な安全確保スキルの証明</h2>
+          <p>IPAは情報処理安全確保支援士試験の対象者像を、企業や組織における安全な情報システムの企画・設計・開発・運用の支援、対策の調査・分析・評価、必要な指導・助言を行う者と説明しています。つまり、支援士はSOCだけ、診断だけ、GRCだけの資格ではありません。<strong>技術・管理・インシデント対応をまたいで会話できる共通言語</strong>として使うのが実務的です。</p>
+        </div>
+        <div class="mini-stack" aria-label="支援士で説明しやすい領域">
+          <div class="mini-pill">リスクアセスメントと管理策</div>
+          <div class="mini-pill">セキュア設計と開発支援</div>
+          <div class="mini-pill">暗号・認証・ログ・脆弱性対応</div>
+          <div class="mini-pill">インシデント管理と証拠保全</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" aria-labelledby="roles-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Role Based JD</p>
+          <h2 id="roles-title">職種別JD・技能・年収レンジ</h2>
+          <p class="section-lead">年収レンジは「未経験寄りからシニア手前まで」の教育用目安です。外資、コンサル、マネージャ、アーキテクト、プロダクト責任を持つ場合は上限を超えることがあります。</p>
+        </div>
+        <p class="source-note">表示: <span id="roleCount">10件</span></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="職種フィルタ">
+        <button class="filter-button is-active" type="button" data-filter="all">すべて</button>
+        <button class="filter-button" type="button" data-filter="defend">守る・検知</button>
+        <button class="filter-button" type="button" data-filter="build">作る・設計</button>
+        <button class="filter-button" type="button" data-filter="assure">確かめる・統制</button>
+        <button class="filter-button" type="button" data-filter="lead">率いる</button>
+      </div>
+
+      <div class="search-row">
+        <input id="roleSearch" type="search" placeholder="例: SOC、クラウド、GRC、支援士、ログ、年収">
+        <div class="search-status" id="searchStatus">10件表示</div>
+      </div>
+
+      <div class="role-grid" id="roleGrid">
+        <article class="role-card" data-family="defend" data-search="soc analyst security analyst ログ アラート 監視 siem edr mitre 支援士">
+          <div class="role-head">
+            <h3 class="role-title">SOC Analyst / Security Analyst</h3>
+            <span class="role-family">守る・検知</span>
+          </div>
+          <p class="role-mission">アラートとログを見て、攻撃や異常を早期に発見し、調査とエスカレーションを行う。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">350万 - 750万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 50%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>SIEM/EDRアラート確認</li>
+                <li>ログ調査、チケット起票</li>
+                <li>誤検知判断、手順改善</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>TCP/IP、Windows/Linux基礎</li>
+                <li>ログ分析、MITRE ATT&amp;CK</li>
+                <li>報告、証跡整理</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> インシデント管理、ログ、暗号・認証、脅威分析の午後問題とつながりやすい。最初の入口として選びやすい。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="defend" data-search="csirt incident responder インシデント 初動 封じ込め 復旧 フォレンジック 支援士">
+          <div class="role-head">
+            <h3 class="role-title">CSIRT / Incident Responder</h3>
+            <span class="role-family">守る・検知</span>
+          </div>
+          <p class="role-mission">インシデント発生時に被害を抑え、封じ込め、根絶、復旧、再発防止まで導く。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">500万 - 950万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 63%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>初動トリアージ、封じ込め調整</li>
+                <li>タイムライン作成</li>
+                <li>事後レビュー、改善管理</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>危機対応、優先度判断</li>
+                <li>EDR/SIEM、証拠保全</li>
+                <li>法務、広報、BCP連携</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 情報セキュリティインシデント管理、証拠収集、関係者調整の理解が直接使える。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="build" data-search="security engineer セキュリティエンジニア 自動化 api python siem 運用改善 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Security Engineer / Security Operations Engineer</h3>
+            <span class="role-family">作る・設計</span>
+          </div>
+          <p class="role-mission">セキュリティ業務を支えるツール、基盤、自動化、運用連携を作る。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">450万 - 850万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 57%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>スクリプト、API連携</li>
+                <li>SIEM/EDR運用改善</li>
+                <li>設定確認、改善チケット化</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>Python/Go、Git、CI/CD</li>
+                <li>運用設計、ログ設計</li>
+                <li>セキュリティ基礎と自動化</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 暗号、認証、フィルタリング、ロギングなどの要素技術を「実装・運用」に落とす仕事。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="assure" data-search="vulnerability assessment penetration tester 脆弱性診断 ペネトレーションテスト burp nmap oscp 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Vulnerability Assessment / Penetration Tester</h3>
+            <span class="role-family">確かめる・統制</span>
+          </div>
+          <p class="role-mission">システムの弱点を検証し、再現手順、リスク評価、修正提案として報告する。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">450万 - 900万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 60%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>スコープ確認、情報収集</li>
+                <li>Web/API/ネットワーク診断</li>
+                <li>報告書、再テスト</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>Burp Suite、Nmap、Kali</li>
+                <li>認証認可、OWASP Top 10</li>
+                <li>証跡と顧客説明</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 脆弱性対応、リスク評価、対策提案を文章で説明する力が午後問題と重なる。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="build" data-search="cloud security engineer iam pam aws azure gcp cspm cnapp kubernetes 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Cloud Security / IAM・PAM Engineer</h3>
+            <span class="role-family">作る・設計</span>
+          </div>
+          <p class="role-mission">クラウド、ID、特権アクセス、ログを安全に設計し、過剰権限と設定ミスを減らす。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">550万 - 1,100万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 73%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>AWS/Azure/GCP設定レビュー</li>
+                <li>SSO/MFA、PAM、アクセスレビュー</li>
+                <li>CSPM/CNAPP是正</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>IAM、RBAC、OIDC/SAML</li>
+                <li>クラウド責任共有モデル</li>
+                <li>Terraform、Kubernetes、監査ログ</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 認証、認可、ログ、アクセス制御の基礎をクラウド実装へ展開できる。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="build" data-search="appsec product security psirt sdlc sast dast sca threat modeling 支援士">
+          <div class="role-head">
+            <h3 class="role-title">AppSec / Product Security Engineer</h3>
+            <span class="role-family">作る・設計</span>
+          </div>
+          <p class="role-mission">製品・サービスの設計、開発、リリース、脆弱性対応をセキュリティ面から支える。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">550万 - 1,200万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 80%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>脅威モデリング、設計レビュー</li>
+                <li>SAST/DAST/SCA運用</li>
+                <li>PSIRT、顧客通知案</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>Web/API、開発実務</li>
+                <li>セキュアSDLC、脆弱性管理</li>
+                <li>開発者との調整</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> セキュア開発、品質管理、脆弱性対応の知識が使える。開発経験がある人は伸ばしやすい。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="assure" data-search="security consultant grc governance compliance risk iso27001 nist cisa cism 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Security Consultant / GRC Specialist</h3>
+            <span class="role-family">確かめる・統制</span>
+          </div>
+          <p class="role-mission">顧客や自社の課題を整理し、現状評価、管理策、ロードマップ、経営向け説明に落とす。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">500万 - 1,100万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 73%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>ヒアリング、現状評価</li>
+                <li>規程、管理策、例外審査</li>
+                <li>提案書、報告会、改善計画</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>ISO 27001、NIST CSF、CIS Controls</li>
+                <li>リスク評価、文書化</li>
+                <li>顧客説明、構造化</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 支援士の対象者像に最も近い。技術と管理を橋渡しし、指導・助言へ変換する仕事。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="assure" data-search="security auditor assurance compliance 監査 内部統制 isms 証跡 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Security Auditor / Assurance Specialist</h3>
+            <span class="role-family">確かめる・統制</span>
+          </div>
+          <p class="role-mission">管理策、証跡、運用実態を確認し、監査・保証の観点から改善点を示す。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">450万 - 950万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 63%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>監査計画、証跡レビュー</li>
+                <li>管理策評価、是正確認</li>
+                <li>監査調書、報告書</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>ISMS、内部統制、監査手続</li>
+                <li>証跡設計、サンプリング</li>
+                <li>独立性、説明責任</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 方針、規程、リスク対応、証跡、監査の知識を使う。CISAやシステム監査にも接続しやすい。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="lead" data-search="security architect zero trust design architecture cloud iam risk 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Security Architect</h3>
+            <span class="role-family">率いる</span>
+          </div>
+          <p class="role-mission">事業・システム全体の防御構造を設計し、重要システムのセキュリティ方針を決める。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">700万 - 1,300万円</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 87%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>設計レビュー、標準化</li>
+                <li>脅威モデリング支援</li>
+                <li>例外判断、技術方針</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>クラウド、IAM、ネットワーク</li>
+                <li>暗号、ログ、ゼロトラスト</li>
+                <li>リスク判断と合意形成</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 支援士の知識だけでは足りないが、技術・管理の横断理解がアーキテクトへの土台になる。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card" data-family="lead" data-search="security manager ciso director 経営 リスク 予算 組織 支援士">
+          <div class="role-head">
+            <h3 class="role-title">Security Manager / CISO候補</h3>
+            <span class="role-family">率いる</span>
+          </div>
+          <p class="role-mission">組織のリスク、予算、人材、優先順位を管理し、経営リスクとしてセキュリティを説明する。</p>
+          <div class="salary-band">
+            <div class="salary-top">
+              <span class="salary-label">年収目安</span>
+              <span class="salary-value">800万 - 1,500万円+</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span style="--w: 100%;"></span></div>
+          </div>
+          <div class="role-detail-grid">
+            <div class="detail-block">
+              <p class="detail-label">日常業務</p>
+              <ul>
+                <li>戦略、予算、体制設計</li>
+                <li>重大リスクと例外の承認</li>
+                <li>経営報告、監査対応</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <p class="detail-label">主要技能</p>
+              <ul>
+                <li>リスクマネジメント</li>
+                <li>組織設計、委託管理</li>
+                <li>法務、監査、BCP連携</li>
+              </ul>
+            </div>
+            <div class="detail-block wide">
+              <p class="riss-link"><strong>支援士との相性:</strong> 登録セキスペの知識を「経営判断に使える言葉」へ翻訳できると強い。CISM、CISSP、CRISCにも接続する。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Skill Matrix</p>
+          <h2 id="skills-title">職種別に強く求められる技能</h2>
+          <p class="section-lead">セキュリティの入口では、全技能を同じ深さで学ぼうとしない方が進みやすいです。支援士は幅を作る試験として使い、実務職種は重点技能を決めて深掘りします。</p>
+        </div>
+        <p class="source-note">高: 主戦場 / 中: よく使う / 低: 基礎理解</p>
+      </div>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>技能領域</th>
+              <th>SOC/CSIRT</th>
+              <th>Security Engineer</th>
+              <th>Cloud/IAM</th>
+              <th>AppSec/Product</th>
+              <th>診断/Pentest</th>
+              <th>GRC/監査</th>
+              <th>Architect/Manager</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ネットワーク・OS基礎</strong><br>TCP/IP、DNS、HTTP、Windows/Linux</td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight low">低</span></td>
+              <td><span class="weight mid">中</span></td>
+            </tr>
+            <tr>
+              <td><strong>ログ・検知・証跡</strong><br>SIEM、EDR、監査ログ、タイムライン</td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+            </tr>
+            <tr>
+              <td><strong>クラウド・ID・ゼロトラスト</strong><br>AWS/Azure/GCP、IAM、PAM、MFA</td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight">高</span></td>
+            </tr>
+            <tr>
+              <td><strong>アプリ・開発・脅威モデリング</strong><br>Web/API、SDLC、SAST/DAST/SCA</td>
+              <td><span class="weight low">低</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight low">低</span></td>
+              <td><span class="weight mid">中</span></td>
+            </tr>
+            <tr>
+              <td><strong>リスク・規程・管理策</strong><br>ISMS、NIST CSF、例外管理、監査</td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight low">低</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight">高</span></td>
+            </tr>
+            <tr>
+              <td><strong>説明・報告・合意形成</strong><br>報告書、提案、経営説明、顧客調整</td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight mid">中</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight">高</span></td>
+              <td><span class="weight">高</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="path" aria-labelledby="path-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">30 / 60 / 90 Days</p>
+          <h2 id="path-title">支援士学習を職種選びに変える90日プラン</h2>
+          <p class="section-lead">試験勉強だけで終わらせず、毎月ひとつ成果物を作ると、面接や社内異動で説明しやすくなります。</p>
+        </div>
+        <p class="source-note">目標: 知識をJDに接続する</p>
+      </div>
+
+      <div class="path-grid">
+        <article class="path-card">
+          <span class="path-step">Day 1-30</span>
+          <h3>共通土台を作る</h3>
+          <ul>
+            <li>TCP/IP、HTTP、DNS、認証、暗号、ログの基礎を復習する。</li>
+            <li>支援士の過去問を読み、問題文を「資産、脅威、脆弱性、管理策」に分解する。</li>
+            <li>自宅または検証環境で、認証失敗ログやWebアクセスログを10件読み解く。</li>
+          </ul>
+        </article>
+        <article class="path-card">
+          <span class="path-step">Day 31-60</span>
+          <h3>目指す職種を1つ選ぶ</h3>
+          <ul>
+            <li>SOCならアラート分析メモ、GRCなら管理策台帳、AppSecなら脅威モデルを作る。</li>
+            <li>求人票を5件読み、必須スキルと自分の不足を表にする。</li>
+            <li>支援士午後問題の解答を「実務成果物なら何になるか」に置き換える。</li>
+          </ul>
+        </article>
+        <article class="path-card">
+          <span class="path-step">Day 61-90</span>
+          <h3>説明できる成果物にする</h3>
+          <ul>
+            <li>成果物を1つ選び、目的、前提、判断、改善案、残リスクを1ページでまとめる。</li>
+            <li>職種別JDに合わせて、学んだ技能を3つの実績文に変換する。</li>
+            <li>次に取る資格を、支援士、クラウド、監査、診断、マネジメントのどれにするか決める。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="artifacts-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Portfolio Artifacts</p>
+          <h2 id="artifacts-title">初心者でも作れる職種別ポートフォリオ</h2>
+          <p class="section-lead">実務経験が浅い場合は、資格名だけではなく「判断の成果物」を作ると職種適性を説明しやすくなります。</p>
+        </div>
+      </div>
+      <div class="artifact-grid">
+        <article class="artifact">
+          <h3>SOC向け</h3>
+          <p>疑似アラート1件について、観測ログ、判断理由、誤検知/真陽性、追加確認、エスカレーション基準をまとめる。</p>
+        </article>
+        <article class="artifact">
+          <h3>クラウド/IAM向け</h3>
+          <p>架空のAWSまたはEntra ID環境を想定し、過剰権限、MFA、監査ログ、例外管理のレビュー表を作る。</p>
+        </article>
+        <article class="artifact">
+          <h3>AppSec/診断向け</h3>
+          <p>小さなWebアプリを対象に、脅威モデル、検出した脆弱性、再現手順、修正案、残リスクを整理する。</p>
+        </article>
+        <article class="artifact">
+          <h3>GRC/監査向け</h3>
+          <p>ISMSまたはNIST CSFの管理策を、目的、証跡、責任者、頻度、例外条件に分解した台帳にする。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="reading-title">
+      <div class="callout">
+        <h2 id="reading-title">読み方の注意</h2>
+        <p>年収レンジは求人票、地域、企業規模、雇用形態、英語力、オンコール有無、外資/コンサル比率、マネジメント責任で大きく変わります。この資料では、公開平均年収を基準に、職種の専門性と責任範囲で教育用レンジへ丸めています。採用・転職判断では、必ず直近の求人票と候補者の実績で補正してください。</p>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Sources</p>
+          <h2 id="sources-title">参照情報</h2>
+          <p class="section-lead">職種名と技能整理はIPA、NIST NICE Framework、既存Vault内ロールJDを参照し、年収の市場基準はdodaの2025年版職種別平均年収データを使いました。</p>
+        </div>
+      </div>
+      <ul class="source-list">
+        <li>
+          <strong>IPA: 情報処理安全確保支援士試験</strong>
+          <a href="https://www.ipa.go.jp/shiken/kubun/sc.html">https://www.ipa.go.jp/shiken/kubun/sc.html</a><br>
+          最終更新日2026年2月2日。対象者像、業務と役割、期待する技術水準、2026年度からのCBT移行予定を確認。
+        </li>
+        <li>
+          <strong>IPA: 情報処理安全確保支援士（登録セキスペ）制度</strong>
+          <a href="https://www.ipa.go.jp/jinzai/riss/index.html">https://www.ipa.go.jp/jinzai/riss/index.html</a><br>
+          国家資格としての位置づけ、登録制度、資格活用の入口を確認。
+        </li>
+        <li>
+          <strong>doda: 平均年収ランキング 職種別 2025年版</strong>
+          <a href="https://doda.jp/guide/heikin/syokusyu/">https://doda.jp/guide/heikin/syokusyu/</a><br>
+          更新日2025年12月1日。2024年9月から2025年8月の登録者データをもとに、技術系IT/通信、セキュリティコンサルタント/アナリスト、セキュリティエンジニアの平均年収を確認。
+        </li>
+        <li>
+          <strong>NIST SP 800-181 Rev.1: Workforce Framework for Cybersecurity (NICE Framework)</strong>
+          <a href="https://csrc.nist.gov/pubs/sp/800/181/r1/final">https://csrc.nist.gov/pubs/sp/800/181/r1/final</a><br>
+          Cybersecurity workをTask、Knowledge、Skillで記述する考え方を、JDと技能整理の補助軸として参照。
+        </li>
+      </ul>
+      <p class="footnote">作成日: 2026-06-17。資料内の年収は万円単位に丸めた教育用概算です。</p>
+    </section>
+  </main>
+
+  <script>
+    const buttons = Array.from(document.querySelectorAll(".filter-button"));
+    const cards = Array.from(document.querySelectorAll(".role-card"));
+    const searchInput = document.getElementById("roleSearch");
+    const roleCount = document.getElementById("roleCount");
+    const searchStatus = document.getElementById("searchStatus");
+    let activeFilter = "all";
+
+    function normalize(value) {
+      return value.trim().toLowerCase();
+    }
+
+    function updateCards() {
+      const query = normalize(searchInput.value);
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const familyMatch = activeFilter === "all" || card.dataset.family === activeFilter;
+        const haystack = normalize(card.innerText + " " + (card.dataset.search || ""));
+        const searchMatch = query === "" || haystack.includes(query);
+        const isVisible = familyMatch && searchMatch;
+        card.hidden = !isVisible;
+        if (isVisible) visible += 1;
+      });
+
+      const text = `${visible}件表示`;
+      roleCount.textContent = visible + "件";
+      searchStatus.textContent = text;
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((item) => item.classList.remove("is-active"));
+        button.classList.add("is-active");
+        activeFilter = button.dataset.filter;
+        updateCards();
+      });
+    });
+
+    searchInput.addEventListener("input", updateCards);
+    updateCards();
+  </script>
+</body>
+</html>
