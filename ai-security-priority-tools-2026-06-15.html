@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIセキュリティ候補ツール解説: 悩み事から選ぶ導入候補</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --paper: #ffffff;
+      --ink: #18202a;
+      --muted: #5a6573;
+      --line: #d9dee7;
+      --brand: #176b87;
+      --brand-dark: #0f4a61;
+      --accent: #d9812b;
+      --green: #20735a;
+      --red: #a83d3d;
+      --blue-soft: #e7f2f6;
+      --green-soft: #e8f3ee;
+      --orange-soft: #fff1e2;
+      --shadow: 0 14px 36px rgba(18, 31, 43, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--brand-dark);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #eef5f7 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      padding: 54px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--brand-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 3px 11px;
+      border-radius: 999px;
+      color: #3d4855;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .visual {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border-radius: 8px;
+    }
+
+    .flow {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .icon.scan { background: var(--brand); }
+    .icon.gate { background: var(--accent); }
+    .icon.box { background: var(--green); }
+    .icon.intel { background: #5d6f89; }
+    .icon.redteam { background: var(--red); }
+    .icon.model { background: #6c5a86; }
+
+    .flow-title {
+      margin: 0;
+      font-weight: 800;
+    }
+
+    .flow-text {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    main {
+      padding: 34px 0 64px;
+    }
+
+    section {
+      margin-top: 30px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      line-height: 1.35;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(18, 31, 43, 0.05);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tool {
+      border-left: 6px solid var(--brand);
+    }
+
+    .tool.agent {
+      border-left-color: var(--accent);
+    }
+
+    .tool.sandbox {
+      border-left-color: var(--green);
+    }
+
+    .tagline {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .article + .article {
+      margin-top: 18px;
+    }
+
+    .article p {
+      margin: 0 0 14px;
+    }
+
+    .article ul {
+      margin: 10px 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .article li + li {
+      margin-top: 6px;
+    }
+
+    .callout {
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--accent);
+      border-radius: 8px;
+      background: var(--orange-soft);
+      padding: 16px 18px;
+      margin: 18px 0 0;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef3f6;
+      color: #243140;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .sequence {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      counter-increment: step;
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 18px 18px 58px;
+    }
+
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .refs {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      .wrap {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .hero-inner,
+      .grid-3,
+      .grid-2,
+      .sequence {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding-top: 38px;
+      }
+
+      .article {
+        padding: 22px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Security Project Brief / 2026-06-15</p>
+        <h1>AIセキュリティ候補ツール解説</h1>
+        <p class="lead">AIセキュリティの候補は、名前から選ぶより「何に困っているか」から選ぶ方がよい。CVEの裏取り、AIエージェント設定の監査、LLMのレッドチーム、実行環境の隔離、脅威モデリングという悩みごとに分けて整理する。</p>
+        <div class="meta">
+          <span class="pill">対象: AIセキュリティ</span>
+          <span class="pill">軸: 悩み事・解決・ユースケース</span>
+          <span class="pill">用途: 導入前評価・統制・監査</span>
+        </div>
+      </div>
+      <aside class="visual" aria-label="AIセキュリティ候補の防御レイヤー">
+        <div class="flow">
+          <div class="flow-item">
+            <div class="icon intel">V</div>
+            <div>
+              <p class="flow-title">vuln-intel / vulnerability-intelligence</p>
+              <p class="flow-text">CVE主張を一次情報で裏取りし、優先度を付ける。</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="icon redteam">R</div>
+            <div>
+              <p class="flow-title">Argus / RedAgent / garak</p>
+              <p class="flow-text">AIアプリやLLMの弱点を試験し、改善へ戻す。</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="icon gate">A</div>
+            <div>
+              <p class="flow-title">AgentShield</p>
+              <p class="flow-text">AIエージェント設定、MCP、権限、hooksを監査する。</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="icon model">D</div>
+            <div>
+              <p class="flow-title">DVAP</p>
+              <p class="flow-text">AI脅威モデリングを参照元付きで組み立てる。</p>
+            </div>
+          </div>
+          <div class="flow-item">
+            <div class="icon box">B</div>
+            <div>
+              <p class="flow-title">bromure</p>
+              <p class="flow-text">AIエージェントを使い捨てVMに閉じ込め、秘密情報を守る。</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>まず結論</h2>
+      <div class="grid-3">
+        <article class="card tool">
+          <h3>vuln-intel-mcp</h3>
+          <p>CVEの主張をNVD、CISA KEV、EPSS、OSV/GHSAなどで裏取りする。AIが作った脆弱性説明のハルシネーション対策に向く。</p>
+        </article>
+        <article class="card tool agent">
+          <h3>vulnerability-intelligence-mcp</h3>
+          <p>NVD、CISA KEV、EPSSを統合し、技術スタックやスキャン結果から優先順位付きのCVEトリアージへつなげる。</p>
+        </article>
+        <article class="card tool sandbox">
+          <h3>Argus / RedAgent / garak</h3>
+          <p>LLMやAIエージェントに対するRed Team候補。とくにgarakはLLM脆弱性スキャナとして使いやすい。</p>
+        </article>
+        <article class="card tool">
+          <h3>DVAP</h3>
+          <p>AIによる脅威モデリング候補。MITRE ATT&CK/CIS/ATLASなどの参照元と接続し、根拠付きでリスクを整理する。</p>
+        </article>
+        <article class="card tool agent">
+          <h3>AgentShield</h3>
+          <p>AIエージェント設定、MCP、権限、hooks、秘密情報を監査する。AIエージェント導入前のゲートに向く。</p>
+        </article>
+        <article class="card tool sandbox">
+          <h3>bromure</h3>
+          <p>AIエージェントやブラウザ作業を使い捨てLinux VM内で実行する。秘密情報を作業環境へ置かない発想が強い。</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>候補・分類・Security接続先</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>候補</th>
+            <th>分類</th>
+            <th>Security接続先</th>
+            <th>理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>vuln-intel-mcp</td>
+            <td>CVE事実確認 / MCP</td>
+            <td>Threat Intelligence / AI活用セキュリティ / AIセキュリティ</td>
+            <td>AIエージェントが出したCVE主張を外部ソースで検証し、判断ログへつなげられる。</td>
+          </tr>
+          <tr>
+            <td>vulnerability-intelligence-mcp</td>
+            <td>CVEトリアージ / 脆弱性管理</td>
+            <td>Threat Intelligence / 脆弱性管理 / SOC運用</td>
+            <td>NVD、CISA KEV、EPSSを統合し、スキャン結果や技術スタックから優先順位を作れる。</td>
+          </tr>
+          <tr>
+            <td>Argus / RedAgent / garak</td>
+            <td>AI/LLM Red Team</td>
+            <td>Red Team / Purple Team / AIセキュリティ</td>
+            <td>AIエージェントやLLMアプリの弱点を試験し、検出・ガードレール改善へ戻せる。</td>
+          </tr>
+          <tr>
+            <td>DVAP</td>
+            <td>AI脅威モデリング</td>
+            <td>AIセキュリティ / ガバナンス管理 / セキュリティアーキテクチャ</td>
+            <td>AIが作る脅威シナリオを、ATT&CK、ATLAS、CISなどの参照元で検証する設計に向く。</td>
+          </tr>
+          <tr>
+            <td>AgentShield</td>
+            <td>AIエージェント設定監査</td>
+            <td>AIセキュリティ / AppSec</td>
+            <td>MCP、ツール権限、hooks、秘密情報の設定リスクを導入前に見つけられる。</td>
+          </tr>
+          <tr>
+            <td>bromure</td>
+            <td>AIエージェント実行環境隔離</td>
+            <td>AIセキュリティ / セキュリティアーキテクチャ</td>
+            <td>AIが危険な操作をしても、ホスト環境や本物の秘密情報へ直接触れにくくする。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>悩み事から選ぶ</h2>
+      <div class="article">
+        <p>AIセキュリティの失敗は、モデル単体の性能だけで起きるわけではない。AIが接続するCVE情報源、MCP、ファイル、ブラウザ、認証情報、CI/CD、リポジトリまで含めた作業環境がリスクになる。</p>
+        <p>そのため、候補ツールは「何に困っているか」で選ぶ。CVEの裏取りに困るなら脆弱性インテリジェンス。AIアプリの危険応答に困るならRed Team。エージェント設定に困るなら監査。実行環境が怖いなら隔離。脅威の洗い出しが属人化するなら脅威モデリングを使う。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>悩み事・解決・ユースケース</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>悩み事</th>
+            <th>解決の方向</th>
+            <th>候補</th>
+            <th>ユースケース</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AIがCVEを説明してくれるが、本当に正しいかわからない。</td>
+            <td>NVD、CISA KEV、EPSS、OSV/GHSAなどで裏取りする。</td>
+            <td>vuln-intel-mcp</td>
+            <td>AIが作った脆弱性メモを判断ログ化する前に、存在、影響製品、悪用状況、優先度を確認する。</td>
+          </tr>
+          <tr>
+            <td>スキャン結果にCVEが多すぎて、どれから直すべきかわからない。</td>
+            <td>KEVとEPSSを使って、悪用されやすさを加味して並べ替える。</td>
+            <td>vulnerability-intelligence-mcp</td>
+            <td>Trivy/Grype/Nessusなどの結果を、緊急対応、調査、監視、保留に分ける。</td>
+          </tr>
+          <tr>
+            <td>AIアプリがプロンプトインジェクションや危険応答に弱いか判断できない。</td>
+            <td>LLM/AIアプリにテストプローブを当て、弱点を証跡化する。</td>
+            <td>Argus / RedAgent / garak</td>
+            <td>公開前のAI機能、社内AIエージェント、RAGチャットのRed Team/Purple Team評価を行う。</td>
+          </tr>
+          <tr>
+            <td>AIシステムの脅威モデリングが人によってばらつく。</td>
+            <td>ATT&CK、ATLAS、CIS、OWASPなどの参照元と結び、根拠付きで整理する。</td>
+            <td>DVAP</td>
+            <td>AIエージェント導入時に、資産、信頼境界、攻撃経路、管理策ギャップを洗い出す。</td>
+          </tr>
+          <tr>
+            <td>AIエージェントに権限を渡しすぎていないか不安。</td>
+            <td>MCP、ツール権限、hooks、秘密情報、CI設定を監査する。</td>
+            <td>AgentShield</td>
+            <td>Claude Code/Codex系のプロジェクト設定やMCP追加時の導入前チェックに使う。</td>
+          </tr>
+          <tr>
+            <td>AIにブラウザ操作やコード実行を任せると、ホスト環境まで壊れそうで怖い。</td>
+            <td>作業環境を使い捨てVMや隔離環境へ閉じ込める。</td>
+            <td>bromure</td>
+            <td>AIコーディングやWeb調査を隔離環境で実行し、秘密情報と作業環境を分ける。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <article class="article">
+        <h2>1. vuln-intel-mcp / vulnerability-intelligence-mcp: CVEを裏取りし、優先度を決める</h2>
+        <p class="tagline">役割: AIが出したCVE主張やスキャン結果を、信頼できる脆弱性情報源で検証する。</p>
+        <p>AIはCVEの概要を素早くまとめられるが、存在しないCVE、影響製品の取り違え、悪用状況の誤認、CVSSだけに寄った優先度判断が混ざることがある。ここで必要になるのが、CVEの事実確認と脆弱性インテリジェンスの統合だ。</p>
+        <p>vuln-intel-mcpは、AIエージェントが出したCVE主張をNVD、CISA KEV、EPSS、OSV/GHSAなどで裏取りする候補として扱う。vulnerability-intelligence-mcpは、スキャン結果、技術スタック、watchlistをもとに、悪用されやすさを加味したトリアージへつなげる候補として扱う。</p>
+        <ul>
+          <li>悩み事: CVEの説明や優先度が本当に正しいかわからない。</li>
+          <li>解決: 複数の脆弱性情報源で存在、影響範囲、悪用状況、修正優先度を確認する。</li>
+          <li>ユースケース: AIが作った脆弱性メモの判断ログ化、スキャン結果の優先順位付け、KEV/EPSSベースの緊急対応判断。</li>
+          <li>接続先: Threat Intelligence、脆弱性管理、AI活用セキュリティ、SOC運用。</li>
+        </ul>
+        <div class="callout">
+          <strong>記事での主張</strong>
+          AI脆弱性調査では「AIが何を言ったか」より、「どの参照元で裏取りされたか」を成果物にする。ここがSecurity組織の判断ログに効く。
+        </div>
+      </article>
+
+      <article class="article">
+        <h2>2. Argus / RedAgent / garak: AIアプリを試験し、改善へ戻す</h2>
+        <p class="tagline">役割: AIが危ない応答をしないか、弱点を体系的に試す。</p>
+        <p>AIアプリやAIエージェントは、通常のWebアプリとは違う壊れ方をする。プロンプトインジェクション、情報漏えい、脱獄、幻覚、意図しないツール実行などが起きる。ここで必要になるのが、AI/LLM向けのRed Teamと、その結果を改善へ戻すPurple Teamの流れだ。</p>
+        <p>garakは、NVIDIAが管理するオープンソースのLLM vulnerability scannerとして、対象のLLMやAIアプリにプローブを送り、応答をdetectorで評価する。RedAgentは、文脈に応じたLLM red teamingの研究素材として扱う。Argusは同名ツールが多いため、現時点では元URL確定待ちのAI Red Team候補として扱う。</p>
+        <ul>
+          <li>悩み事: AIアプリが危険応答やプロンプトインジェクションに弱いか判断できない。</li>
+          <li>解決: AI/LLM向けのプローブを当て、弱点カテゴリごとに証跡化する。</li>
+          <li>ユースケース: 公開前評価、RAGチャットの安全性確認、ガードレール変更後の回帰テスト。</li>
+          <li>接続先: Red Team、Purple Team、AIセキュリティ。</li>
+        </ul>
+        <div class="callout">
+          <strong>使いどころ</strong>
+          新しいAI機能を公開する前、または社内AIエージェントのプロンプトやガードレールを変えた後に、回帰テストとして使う。
+        </div>
+      </article>
+
+      <article class="article">
+        <h2>3. DVAP: AI脅威モデリングを根拠付きで作る</h2>
+        <p class="tagline">役割: AIシステムの脅威、攻撃経路、管理策ギャップを参照元付きで整理する。</p>
+        <p>AIシステムの脅威モデリングは、担当者の経験に依存しやすい。ある人はプロンプトインジェクションを見るが、別の人は認証情報やMCP権限を見る。別の人はRAGのデータ汚染を見る。このばらつきを減らすには、参照元に基づく構造化が必要になる。</p>
+        <p>DVAPは、Thino上ではAIマルチエージェントによる脅威モデリング自動化候補として記録されている。ただし、同名の明確な一次情報は未確認なので、現時点では「AI脅威モデリング設計パターン」として扱う。MITRE ATT&CK、MITRE ATLAS、CIS Controls、OWASPのAgentic AI関連資料と結び、AIが出した脅威シナリオに根拠を持たせる使い方がよい。</p>
+        <ul>
+          <li>悩み事: AIシステムの脅威洗い出しが属人化し、抜け漏れやハルシネーションが起きる。</li>
+          <li>解決: 資産、信頼境界、データフロー、攻撃技術、管理策を参照元付きで結ぶ。</li>
+          <li>ユースケース: AIエージェント導入審査、MCP利用前リスク評価、AIアプリの設計レビュー。</li>
+          <li>接続先: AIセキュリティ、ガバナンス管理、セキュリティアーキテクチャ。</li>
+        </ul>
+        <div class="callout">
+          <strong>注意</strong>
+          DVAPはツールとしての一次情報が未確定。採用判断ではなく、まずは脅威モデリングの型としてSecurityプロジェクトに取り込む。
+        </div>
+      </article>
+
+      <article class="article">
+        <h2>4. AgentShield: AIエージェント設定とMCPを監査する</h2>
+        <p class="tagline">役割: AIエージェントに渡した権限、MCP、hooks、秘密情報を確認する。</p>
+        <p>AgentShieldは、AIエージェント設定やMCPサーバ、ツール権限、hooks、秘密情報の扱いを監査する候補。AIエージェントは便利だが、権限を広げすぎると、ファイル、外部通信、コマンド実行、認証情報に触れる範囲が一気に広がる。</p>
+        <p>AIエージェント導入で重要なのは、「AIが賢いか」よりも「AIに何を許したか」だ。AgentShieldのような監査ゲートを置くと、MCPを追加した時、hooksを書いた時、CIでエージェントを使う時に、危険な設定を早めに検知できる。</p>
+        <ul>
+          <li>入力: AIエージェント設定、MCP設定、ツール権限、hooks、CI設定。</li>
+          <li>出力: 権限過多、秘密情報、MCPリスク、prompt injection vectorなどの指摘。</li>
+          <li>接続先: AIセキュリティ、AppSec、AIエージェント統制。</li>
+        </ul>
+        <div class="callout">
+          <strong>注意</strong>
+          Thinoに記録された「パッケージインストールをCVE DBと静的解析で見るAgentShield」と、今回確認した「エージェント設定/MCP監査のAgentShield」は同名別物の可能性がある。採用前にURLと機能の照合が必要。
+        </div>
+      </article>
+
+      <article class="article">
+        <h2>5. bromure: AIエージェントを使い捨て環境に閉じ込める</h2>
+        <p class="tagline">役割: AIが危険な操作をしても、ホスト環境や秘密情報に直接触れさせない。</p>
+        <p>bromureは、AIコーディングエージェントやブラウザ作業を、使い捨てLinux VM内で実行するサンドボックス。AIエージェントが外部ページやリポジトリを読み、コマンドを実行し、ファイルを作るようになると、プロンプトインジェクションやサプライチェーン攻撃の影響範囲が広がる。</p>
+        <p>bromureの面白い点は、秘密情報をVMへ置かない設計にある。VM内では偽の資格情報を使い、通信時にホスト側のproxyが本物へ置き換える発想が紹介されている。つまり、AIが作業する場所と、本物の秘密情報がある場所を分ける。</p>
+        <ul>
+          <li>入力: AIエージェント作業セッション、ブラウザ作業セッション、ホスト側の秘密情報管理。</li>
+          <li>出力: 破棄可能なVMセッション、隔離された作業結果、秘密情報分離の境界。</li>
+          <li>接続先: AIセキュリティ、セキュリティアーキテクチャ、開発環境統制。</li>
+        </ul>
+        <div class="callout">
+          <strong>Windows環境での扱い</strong>
+          bromure自体はmacOS前提の可能性が高い。Windowsでは、そのまま導入するより、Docker、WSL、Hyper-V、専用VM、権限分離の設計パターンとして取り込むのが現実的。
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>比較表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>候補</th>
+            <th>解く悩み</th>
+            <th>主な入力</th>
+            <th>主な出力</th>
+            <th>Security接続先</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>vuln-intel-mcp</td>
+            <td>AIのCVE説明が本当に正しいかわからない。</td>
+            <td>CVE ID、AI生成主張、製品名、参照したい情報源。</td>
+            <td>事実確認結果、参照元、KEV/EPSS/OSV/GHSAの裏取り。</td>
+            <td>Threat Intelligence / AI活用セキュリティ</td>
+          </tr>
+          <tr>
+            <td>vulnerability-intelligence-mcp</td>
+            <td>大量CVEの優先順位が決められない。</td>
+            <td>スキャン結果、技術スタック、watchlist、CVE一覧。</td>
+            <td>優先順位、リスクスコア、対応候補、監視対象。</td>
+            <td>Threat Intelligence / 脆弱性管理 / SOC運用</td>
+          </tr>
+          <tr>
+            <td>Argus / RedAgent / garak</td>
+            <td>AIアプリが危険応答や脱獄に弱いか判断できない。</td>
+            <td>対象LLM、AIアプリ、API、プローブ、テスト条件。</td>
+            <td>Red Team結果、弱点カテゴリ、再現条件、改善確認ログ。</td>
+            <td>Red Team / Purple Team / AIセキュリティ</td>
+          </tr>
+          <tr>
+            <td>DVAP</td>
+            <td>AI脅威モデリングが属人化する。</td>
+            <td>システム構成、資産、信頼境界、データフロー、管理策。</td>
+            <td>脅威シナリオ、管理策ギャップ、ATT&CK/ATLAS/CIS対応。</td>
+            <td>AIセキュリティ / ガバナンス管理</td>
+          </tr>
+          <tr>
+            <td>AgentShield</td>
+            <td>AIエージェントに権限を渡しすぎていないか不安。</td>
+            <td>AIエージェント設定、MCP設定、hooks、CI設定。</td>
+            <td>設定リスク、権限過多、秘密情報、MCPリスク。</td>
+            <td>AIセキュリティ / AppSec</td>
+          </tr>
+          <tr>
+            <td>bromure</td>
+            <td>AIの作業がホスト環境や秘密情報へ影響しそうで怖い。</td>
+            <td>AI作業セッション、ブラウザ作業、秘密情報管理方針。</td>
+            <td>隔離環境、破棄可能セッション、秘密情報分離設計。</td>
+            <td>AIセキュリティ / セキュリティアーキテクチャ</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>導入するならこの順番</h2>
+      <div class="sequence">
+        <div class="step">
+          <h3>CVE裏取りを型にする</h3>
+          <p class="muted">vuln-intel系で、AIが出した脆弱性主張を参照元付きで検証する。</p>
+        </div>
+        <div class="step">
+          <h3>AIを試験する</h3>
+          <p class="muted">garakなどで、LLMやAIアプリの弱点をカテゴリ別に試験し、証跡を残す。</p>
+        </div>
+        <div class="step">
+          <h3>導入設定を監査する</h3>
+          <p class="muted">AgentShieldの観点で、AIエージェントの権限、MCP、hooks、秘密情報を確認する。</p>
+        </div>
+        <div class="step">
+          <h3>脅威を構造化する</h3>
+          <p class="muted">DVAPの考え方で、AIシステムの資産、信頼境界、攻撃経路、管理策を整理する。</p>
+        </div>
+        <div class="step">
+          <h3>環境を隔離する</h3>
+          <p class="muted">bromureの設計思想を使い、AIが作業する場所と秘密情報を分離する。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Securityプロジェクトでの接続先</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>プロセス</th>
+            <th>接続するツール</th>
+            <th>残すべき証跡</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AIセキュリティ</td>
+            <td>vuln-intel-mcp / Argus / RedAgent / garak / DVAP / AgentShield / bromure</td>
+            <td>AI利用範囲、権限、MCP、入力禁止情報、CVE裏取り、評価ログ、例外判断</td>
+          </tr>
+          <tr>
+            <td>Threat Intelligence</td>
+            <td>vuln-intel-mcp / vulnerability-intelligence-mcp</td>
+            <td>CVE参照元、KEV/EPSS確認、watchlist、優先度判断、未確認点</td>
+          </tr>
+          <tr>
+            <td>脆弱性管理</td>
+            <td>vulnerability-intelligence-mcp</td>
+            <td>スキャン結果、影響資産、対応期限、例外理由、再確認日</td>
+          </tr>
+          <tr>
+            <td>AppSec</td>
+            <td>AgentShield</td>
+            <td>リポジトリ設定、CI結果、AIコーディング環境の監査結果</td>
+          </tr>
+          <tr>
+            <td>Red Team</td>
+            <td>Argus / RedAgent / garak</td>
+            <td>テスト計画、プローブ分類、結果、再現条件</td>
+          </tr>
+          <tr>
+            <td>Purple Team</td>
+            <td>Argus / RedAgent / garak</td>
+            <td>検出可否、ガードレール修正、再テスト結果</td>
+          </tr>
+          <tr>
+            <td>ガバナンス管理</td>
+            <td>DVAP</td>
+            <td>脅威モデリング結果、管理策ギャップ、承認・例外判断</td>
+          </tr>
+          <tr>
+            <td>セキュリティアーキテクチャ</td>
+            <td>DVAP / bromure</td>
+            <td>信頼境界、隔離設計、通信境界、秘密情報管理、ログ方針</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>採用前チェック</h2>
+      <div class="article">
+        <ul>
+          <li>ツールがローカルで完結するか、外部通信するかを確認する。</li>
+          <li>入力に、社内資産情報、認証情報、未公開脆弱性、顧客情報が含まれないか確認する。</li>
+          <li>出力をそのまま判断に使わず、判断ログへ参照元、取得日時、未確認点を残す。</li>
+          <li>AI red teamの結果は、攻撃手順ではなく、テスト分類、改善点、再確認条件として管理する。</li>
+          <li>サンドボックスを導入しても、通信先制限、ログ監査、権限分離は別途設計する。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>参照元</h2>
+      <ul class="refs">
+        <li><a href="https://mcpmarket.com/server/vuln-intel">Vuln-Intel MCP Market</a></li>
+        <li><a href="https://github.com/thinkchainai/vulnerability-intelligence-mcp">vulnerability-intelligence-mcp GitHub</a></li>
+        <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA Known Exploited Vulnerabilities Catalog</a></li>
+        <li><a href="https://nvd.nist.gov/vuln/search">NIST NVD</a></li>
+        <li><a href="https://github.com/NVIDIA/garak">NVIDIA garak GitHub</a></li>
+        <li><a href="https://garak.ai/">garak documentation</a></li>
+        <li><a href="https://arxiv.org/html/2407.16667v1">RedAgent paper</a></li>
+        <li><a href="https://github.com/affaan-m/agentshield">AgentShield GitHub</a></li>
+        <li><a href="https://github.com/marketplace/actions/agentshield-security-scan">AgentShield Security Scan GitHub Action</a></li>
+        <li><a href="https://github.com/rderaison/bromure">bromure GitHub</a></li>
+        <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP Top 10 for LLM Applications</a></li>
+        <li><a href="https://atlas.mitre.org/">MITRE ATLAS</a></li>
+        <li><a href="https://attack.mitre.org/">MITRE ATT&CK</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Generated for Security Project. Source notes: 2026-06-15_vuln-intel-mcp調査.md / 2026-06-15_AIセキュリティツール追加調査.md</p>
+    </div>
+  </footer>
+</body>
+</html>

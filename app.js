@@ -31,6 +31,8 @@ const state = {
   selectedCostDetail: "continuous-monitoring",
   includeRecords: true,
   activeBreachIds: new Set(["id-compromise", "component-cve", "cloud-misconfig"]),
+  selectedNistLevelScenario: "id-compromise",
+  activeProductIds: new Set(["mdr", "edr", "grc"]),
   activeDecisionDetails: new Set(["identity-governance", "continuous-monitoring", "incident-response"])
 };
 
@@ -220,6 +222,49 @@ const ismsCascadeLayers = [
   ismsLayer("L5 経営判断ポスチャ", ["CSF GV", "CSF ID", "CSF PR", "CSF DE", "CSF RS", "CSF RC", "AI RMF"])
 ];
 
+const ismsToFrameworkImpact = {
+  "A.5.3": ["CSF GV.RR", "CSF PR.AA"],
+  "A.5.10": ["CSF ID.AM", "CSF PR.DS"],
+  "A.5.14": ["CSF PR.DS", "CSF RS.CO"],
+  "A.5.15": ["CSF PR.AA", "CSF GV.RR"],
+  "A.5.19": ["CSF GV.SC", "CSF ID.IM"],
+  "A.5.20": ["CSF GV.SC"],
+  "A.5.22": ["CSF GV.SC", "CSF ID.IM"],
+  "A.5.23": ["CSF GV.SC", "CSF PR.PS"],
+  "A.5.24": ["CSF RS.MA", "CSF RS.CO"],
+  "A.5.28": ["CSF RS.AN", "CSF DE.AE"],
+  "A.5.29": ["CSF RC.RP", "CSF GV.RM"],
+  "A.5.30": ["CSF RC.RP", "CSF PR.IR"],
+  "A.5.31": ["CSF GV.RM", "CSF GV.OC"],
+  "A.5.33": ["CSF GV.OV", "CSF PR.DS"],
+  "A.5.34": ["CSF GV.RM", "CSF PR.DS", "AI RMF MAP"],
+  "A.5.35": ["CSF GV.OV"],
+  "A.5.36": ["CSF ID.IM", "CSF GV.OV"],
+  "A.5.37": ["CSF GV.RR", "CSF ID.IM", "AI RMF GOVERN"],
+  "A.6.3": ["CSF PR.AT"],
+  "A.8.1": ["CSF ID.AM", "CSF PR.PS"],
+  "A.8.2": ["CSF PR.AA"],
+  "A.8.3": ["CSF PR.AA", "CSF PR.DS"],
+  "A.8.5": ["CSF PR.AA"],
+  "A.8.7": ["CSF PR.PS", "CSF DE.CM"],
+  "A.8.8": ["CSF ID.RA", "CSF PR.PS"],
+  "A.8.9": ["CSF ID.AM", "CSF PR.PS"],
+  "A.8.11": ["CSF PR.DS"],
+  "A.8.12": ["CSF PR.DS", "CSF DE.CM"],
+  "A.8.13": ["CSF RC.RP", "CSF PR.IR"],
+  "A.8.15": ["CSF DE.CM", "CSF RS.AN"],
+  "A.8.16": ["CSF DE.CM"],
+  "A.8.17": ["CSF DE.CM", "CSF RS.AN"],
+  "A.8.19": ["CSF PR.PS"],
+  "A.8.23": ["CSF PR.PS", "CSF DE.CM"],
+  "A.8.24": ["CSF PR.DS"],
+  "A.8.25": ["CSF PR.PS", "CSF GV.RM", "AI RMF MEASURE"],
+  "A.8.26": ["CSF PR.PS"],
+  "A.8.28": ["CSF PR.PS", "AI RMF MEASURE"],
+  "A.8.31": ["CSF PR.PS"],
+  "A.8.32": ["CSF GV.RM", "CSF PR.PS"]
+};
+
 const decisionGroups = costProcessGroups.map((groupItem) => ({
   id: groupItem.id,
   name: groupItem.name,
@@ -232,6 +277,35 @@ const decisionGroups = costProcessGroups.map((groupItem) => ({
     improves: decisionImproveFor(item.id)
   }))
 }));
+
+const nistLevelScenarios = [
+  nistScenario("id-compromise", "ID侵害", "PR.AAとDE.CMを中心に、認証・特権ID・監視の不足がNIST Lvへ落ちる例"),
+  nistScenario("component-cve", "CVE連鎖", "ID.RAとPR.PSを中心に、脆弱性管理・SBOM・修正検証がLv低下へつながる例"),
+  nistScenario("cloud-misconfig", "クラウド設定不備", "PR.PSとGV.RMを中心に、設定管理・クラウド責任分界・権限設計が問われる例"),
+  nistScenario("ai-data-leak", "AIデータ漏えい", "AI RMF MAPとPR.DSを中心に、投入データ・DLP・個人情報保護が問われる例"),
+  nistScenario("audit-failure", "監査証跡不備", "GV.OVとID.IMを中心に、証跡・是正追跡・レビューがLv低下へつながる例")
+];
+
+const nistLevelRequirements = [
+  levelRequirement(1, "初期", "対象範囲と責任者を定義する", "適用対象、管理策オーナー、最低限の判断ログ"),
+  levelRequirement(2, "管理中", "RACIVと台帳を定義する", "実行者、承認者、検証者、例外台帳"),
+  levelRequirement(3, "定義済み", "成立条件と証跡要求を定義する", "前提管理策、成果物、証跡要求、手順"),
+  levelRequirement(4, "測定・改善中", "KPI/KRIとレビュー周期を定義する", "成立率、証跡充足率、未決定理由、改善管理"),
+  levelRequirement(5, "最適化", "侵害パスと投資効果へ接続する", "連鎖影響、上位ポスチャ影響、改善アクション")
+];
+
+const virtualSecurityProducts = [
+  productSaving("mdr", "MDRサービス", "監視・対応", "SOC監視、ケース化、一次対応、検知改善を標準化する", ["SOC運用", "インシデント対応", "検知エンジニアリング"], ["ケース台帳", "判断ログ"], 18.0, 10.8, 1550, 420, ["DE", "RS"]),
+  productSaving("edr", "EDR運用基盤", "端末・検知", "端末検知、隔離、フォレンジック証跡をつなげる", ["検知エンジニアリング", "フォレンジック", "インシデント対応"], ["ケース台帳", "資産台帳"], 14.4, 8.6, 1500, 310, ["DE", "PR", "RS"]),
+  productSaving("mdm", "MDM・端末統制基盤", "端末統制", "端末資産、アプリ、紛失、持ち出しを台帳化する", ["資産管理", "ローカルアプリチェック", "データセキュリティ"], ["資産台帳", "アプリ利用台帳"], 12.0, 7.9, 1350, 260, ["ID", "PR"]),
+  productSaving("cspm", "CSPM・クラウド設定管理", "クラウド", "設定逸脱、公開範囲、過剰権限を是正へ接続する", ["クラウドセキュリティ管理", "IAM・PAM管理", "リスク管理"], ["権限台帳", "改善管理台帳"], 15.6, 9.1, 1600, 360, ["GV", "ID", "PR"]),
+  productSaving("asm", "ASM・攻撃面管理", "攻撃面", "外部公開資産、未知資産、脆弱な入口をリスク化する", ["資産管理", "脆弱性管理", "Threat Intelligence"], ["資産台帳", "脆弱性台帳"], 13.8, 8.4, 1500, 290, ["ID", "PR"]),
+  productSaving("vm", "VM・脆弱性管理基盤", "脆弱性", "CVE、SBOM、修正判断、例外管理を統合する", ["脆弱性管理", "脆弱性研究", "PSIRT"], ["脆弱性台帳", "例外台帳"], 17.2, 10.2, 1550, 390, ["ID", "PR", "GV"]),
+  productSaving("iam", "IAM・PAM統制基盤", "権限", "権限付与、特権ID、アクセスレビューを統制する", ["IAM・PAM管理", "アクセス権レビュー", "ガバナンス管理"], ["権限台帳", "監査調書"], 16.0, 9.4, 1650, 350, ["PR", "GV"]),
+  productSaving("dlp", "DLP・データ保護基盤", "データ保護", "個人情報、機密情報、外部送信を統制する", ["データセキュリティ管理", "プライバシー管理", "コンプライアンス管理"], ["データ台帳", "例外台帳"], 13.4, 8.8, 1500, 280, ["PR", "GV"]),
+  productSaving("ai-security", "AIセキュリティ統制基盤", "AI", "AI利用、投入データ、AI生成判断を統制する", ["AI活用セキュリティ", "AIセキュリティ", "データセキュリティ"], ["AI利用台帳", "AI生成判断ログ"], 12.8, 7.6, 1750, 330, ["AI-GOV", "AI-MAP", "PR"]),
+  productSaving("grc", "GRC・証跡説明基盤", "証跡・説明", "管理策、プロセス、証跡、判断ログを接続する", ["フレームワーク成立管理", "セキュリティ監査・保証", "文書管理"], ["管理策成立条件評価台帳", "監査調書"], 19.5, 11.0, 1600, 440, ["GV", "ID"])
+];
 
 function group(id, name, description, details) {
   return { id, name, description, details };
@@ -277,6 +351,18 @@ function ismsLayer(title, controls) {
   return { title, controls };
 }
 
+function nistScenario(id, name, description) {
+  return { id, name, description };
+}
+
+function levelRequirement(level, name, action, ismsDesign) {
+  return { level, name, action, ismsDesign };
+}
+
+function productSaving(id, name, category, summary, processes, records, beforeMonths, afterMonths, blendedAnnualCost, toolCost, posture) {
+  return { id, name, category, summary, processes, records, beforeMonths, afterMonths, blendedAnnualCost, toolCost, posture };
+}
+
 function decisionImproveFor(id) {
   const base = {
     "identity-governance": [8, 5, 5, 4, 3, 2, 1, 1],
@@ -313,6 +399,8 @@ async function init() {
   renderGraph();
   renderCostDemo();
   renderBreachDemo();
+  renderIsmsNistDemo();
+  renderProductSavingsDemo();
   renderDecisionDemo();
 }
 
@@ -364,6 +452,8 @@ function renderVisibleCharts() {
   if (id === "graph") renderGraph();
   if (id === "demo-cost") renderCostDemo();
   if (id === "demo-breach") renderBreachDemo();
+  if (id === "demo-isms-nist") renderIsmsNistDemo();
+  if (id === "demo-product-savings") renderProductSavingsDemo();
   if (id === "demo-executive") renderDecisionDemo();
 }
 
@@ -856,7 +946,8 @@ function renderBreachDemo() {
   qs("#breachActiveSummary").innerHTML = active.length
     ? [
       ...active.map((item) => `<div><strong>${item.name}</strong><span>${item.isms.join(" / ")}</span></div>`),
-      `<div><strong>ISMS連鎖</strong><span>${cascade.impactedLayerCount}層 / ${cascade.impactedControlCount}件が不成立</span></div>`
+      `<div><strong>ISMS連鎖</strong><span>${cascade.impactedLayerCount}層 / ${cascade.impactedControlCount}件が不成立</span></div>`,
+      `<div><strong>NIST連鎖</strong><span>${cascade.frameworkImpacts.length}サブカテゴリへ波及</span></div>`
     ].join("")
     : `<div><strong>未選択</strong><span>シナリオをONにしてください</span></div>`;
   qs("#breachImpact").innerHTML = postureLabels.map((label, index) => `<div><strong>${label}</strong><span>-${postureBaseline[index] - impact[index]}pt</span></div>`).join("");
@@ -867,6 +958,506 @@ function renderBreachDemo() {
     { name: "平常時", values: postureBaseline, color: "#2563eb" },
     { name: "シナリオON後", values: impact, color: "#dc2626" }
   ]);
+}
+
+function renderIsmsNistDemo() {
+  qs("#nistScenarioSelector").innerHTML = nistLevelScenarios.map((item) => `
+    <button class="scenario-switch ${state.selectedNistLevelScenario === item.id ? "is-active" : ""}" data-nist-scenario="${item.id}">
+      <span>${item.description}</span>
+      <strong>${item.name}</strong>
+    </button>
+  `).join("");
+  qsa("[data-nist-scenario]").forEach((button) => button.addEventListener("click", () => {
+    state.selectedNistLevelScenario = button.dataset.nistScenario;
+    renderIsmsNistDemo();
+  }));
+  const selectedScenario = breachScenarios.find((item) => item.id === state.selectedNistLevelScenario) || breachScenarios[0];
+  const cascade = buildIsmsCascade([selectedScenario]);
+  const levelRows = buildNistLevelRows(cascade).slice(0, 8);
+  const averageLevel = levelRows.length
+    ? levelRows.reduce((sum, item) => sum + item.currentLevel, 0) / levelRows.length
+    : 5;
+  const directCount = cascade.layers.flatMap((layer) => layer.nodes).filter((node) => node.status === "direct").length;
+  const cascadeCount = cascade.layers.flatMap((layer) => layer.nodes).filter((node) => node.status === "cascade").length;
+  qs("#nistLevelSummary").innerHTML = [
+    ["選択シナリオ", selectedScenario.name],
+    ["不成立ISMS", `${directCount + cascadeCount}件`],
+    ["影響サブカテゴリ", `${cascade.frameworkImpacts.length}件`],
+    ["平均NIST Lv", `${averageLevel.toFixed(1)} / 5`]
+  ].map(metric).join("");
+  qs("#nistLevelExplanation").innerHTML = renderNistLevelExplanation(levelRows, selectedScenario, cascade);
+  drawNistLevelBridge(qs("#nistLevelCanvas"), selectedScenario, cascade, levelRows);
+}
+
+function buildNistLevelRows(cascade) {
+  const statusByControl = new Map();
+  cascade.layers.forEach((layer) => {
+    layer.nodes.forEach((node) => {
+      if (node.label.startsWith("A.")) statusByControl.set(node.label, node.status);
+    });
+  });
+  return cascade.frameworkImpacts.map((impact) => {
+    const direct = impact.sources.filter((source) => statusByControl.get(source) === "direct");
+    const cascaded = impact.sources.filter((source) => statusByControl.get(source) === "cascade");
+    const severity = direct.length * 2 + cascaded.length;
+    const currentLevel = Math.max(1, 5 - Math.min(4, Math.ceil(severity / 2)));
+    const nextRequirement = nistLevelRequirements.find((item) => item.level === Math.min(5, currentLevel + 1)) || nistLevelRequirements[4];
+    return {
+      label: impact.label,
+      sources: impact.sources,
+      direct,
+      cascaded,
+      targetLevel: 5,
+      currentLevel,
+      gap: 5 - currentLevel,
+      nextRequirement,
+      designItems: nistLevelRequirements
+        .filter((item) => item.level > currentLevel)
+        .map((item) => item.ismsDesign)
+    };
+  }).sort((a, b) => b.gap - a.gap || b.sources.length - a.sources.length || a.label.localeCompare(b.label, "ja"));
+}
+
+function renderNistLevelExplanation(rows, scenario, cascade) {
+  if (!rows.length) {
+    return `<section class="explanation-block"><h3>NIST Lv接続</h3><p class="table-note">シナリオを選択すると、ISMS不成立からNIST Lv低下への接続を表示します。</p></section>`;
+  }
+  const impactedControls = cascade.layers.flatMap((layer) => layer.nodes).filter((node) => node.label.startsWith("A."));
+  return `
+    <section class="explanation-block">
+      <h3>${scenario.name}のNIST Lv低下</h3>
+      <p class="table-note">Lv5を「最適化」と置き、直接不成立ISMSは強く、連鎖不成立ISMSは中程度にLv低下へ反映します。復旧には、対応するISMS管理策に成立条件、証跡、KPI/KRI、改善サイクルを設計します。</p>
+      <div class="level-path">
+        ${nistLevelRequirements.map((item) => `
+          <div class="level-step">
+            <strong>Lv${item.level}</strong>
+            <span>${item.name}</span>
+            <small>${item.action}</small>
+          </div>
+        `).join("")}
+      </div>
+      <div class="explanation-section">
+        <h4>NISTサブカテゴリ別の低下とISMS設計</h4>
+        <table class="explanation-table">
+          <thead>
+            <tr><th>NIST / AI RMF</th><th>現在Lv</th><th>Lv5との差</th><th>不成立ISMS</th><th>次に設計するISMS要素</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((row) => `
+              <tr>
+                <td><strong>${row.label}</strong></td>
+                <td><span class="level-badge lv-${row.currentLevel}">Lv${row.currentLevel}</span></td>
+                <td>${row.gap ? `${row.gap}段階` : "なし"}</td>
+                <td>${row.direct.length ? `直接: ${row.direct.join(" / ")}<br>` : ""}${row.cascaded.length ? `連鎖: ${row.cascaded.join(" / ")}` : ""}</td>
+                <td>${row.nextRequirement.action}<br><span class="muted-text">${row.nextRequirement.ismsDesign}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="explanation-section">
+        <h4>ISMSで持たせるべき設計情報</h4>
+        <div class="design-chip-grid">
+          ${["適用対象", "管理策オーナー", "RACIV", "成立条件", "前提管理策", "後続管理策", "成果物", "証跡要求", "運用頻度", "KPI/KRI", "例外条件", "未決定理由区分", "NISTサブカテゴリ接続", "侵害パス重み", "改善アクション"].map((item) => `<span>${item}</span>`).join("")}
+        </div>
+        <p class="table-note">今回のシナリオでは ${impactedControls.length}件のISMS管理策が評価対象です。これらに上記の設計情報が入るほど、NIST Lvの説明が主観ではなくなります。</p>
+      </div>
+    </section>
+  `;
+}
+
+function renderProductSavingsDemo() {
+  qs("#productSavingsSelector").innerHTML = virtualSecurityProducts.map((item) => {
+    const active = state.activeProductIds.has(item.id);
+    return `
+      <button class="product-card ${active ? "is-active" : ""}" data-product-id="${item.id}">
+        <span>${item.category}</span>
+        <strong>${item.name}</strong>
+        <em>${Math.round(productGrossSaving(item))}万円/年 削減余地</em>
+        <small>${item.summary}</small>
+      </button>
+    `;
+  }).join("");
+  qsa("[data-product-id]").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.productId;
+    if (state.activeProductIds.has(id)) state.activeProductIds.delete(id);
+    else state.activeProductIds.add(id);
+    renderProductSavingsDemo();
+  }));
+  const selected = virtualSecurityProducts.filter((item) => state.activeProductIds.has(item.id));
+  const totals = summarizeProductSavings(selected);
+  qs("#productSavingsSummary").innerHTML = [
+    ["選択プロダクト", `${selected.length}件`],
+    ["Before工数", `${totals.beforeMonths.toFixed(1)}人月 / 年`],
+    ["After工数", `${totals.afterMonths.toFixed(1)}人月 / 年`],
+    ["純削減効果", `${Math.round(totals.netSaving).toLocaleString("ja-JP")}万円 / 年`]
+  ].map(metric).join("");
+  drawProductSavingsBars(qs("#productSavingsCanvas"), selected);
+  qs("#productSavingsExplanation").innerHTML = renderProductSavingsExplanation(selected, totals);
+}
+
+function summarizeProductSavings(products) {
+  return products.reduce((sum, item) => {
+    const beforeCost = productBeforeCost(item);
+    const afterCost = productAfterCost(item);
+    sum.beforeMonths += item.beforeMonths;
+    sum.afterMonths += item.afterMonths;
+    sum.beforeCost += beforeCost;
+    sum.afterCost += afterCost;
+    sum.productCost += item.toolCost;
+    sum.grossSaving += beforeCost - productAfterLaborCost(item);
+    sum.netSaving += beforeCost - afterCost;
+    return sum;
+  }, { beforeMonths: 0, afterMonths: 0, beforeCost: 0, afterCost: 0, productCost: 0, grossSaving: 0, netSaving: 0 });
+}
+
+function productBeforeCost(item) {
+  return item.beforeMonths * item.blendedAnnualCost / 12;
+}
+
+function productAfterLaborCost(item) {
+  return item.afterMonths * item.blendedAnnualCost / 12;
+}
+
+function productAfterCost(item) {
+  return productAfterLaborCost(item) + item.toolCost;
+}
+
+function productGrossSaving(item) {
+  return productBeforeCost(item) - productAfterLaborCost(item);
+}
+
+function renderProductSavingsExplanation(products, totals) {
+  if (!products.length) {
+    return `<section class="explanation-block"><h3>プロダクト削減モデル</h3><p class="table-note">プロダクトを選択すると、削減されるプロセス工数と証跡標準化の効果を表示します。</p></section>`;
+  }
+  const processCount = unique(products.flatMap((item) => item.processes)).length;
+  const recordCount = unique(products.flatMap((item) => item.records)).length;
+  return `
+    <section class="explanation-block">
+      <h3>削減モデルの読み取り</h3>
+      <p class="table-note">選択したプロダクトは ${processCount}種類のプロセスと ${recordCount}種類の記録・証跡へ接続されています。削減額は、手動運用の人件費から、標準化後の人件費と仮想プロダクト費を差し引いた説明用概算です。</p>
+      <div class="savings-total-grid">
+        <div><span>Before人件費</span><strong>${Math.round(totals.beforeCost).toLocaleString("ja-JP")}万円 / 年</strong></div>
+        <div><span>After人件費</span><strong>${Math.round(totals.afterCost - totals.productCost).toLocaleString("ja-JP")}万円 / 年</strong></div>
+        <div><span>仮想プロダクト費</span><strong>${Math.round(totals.productCost).toLocaleString("ja-JP")}万円 / 年</strong></div>
+        <div><span>削減率</span><strong>${totals.beforeCost ? Math.round(totals.netSaving / totals.beforeCost * 100) : 0}%</strong></div>
+      </div>
+      <div class="explanation-section">
+        <h4>プロダクト別の接続</h4>
+        <table class="explanation-table">
+          <thead>
+            <tr><th>プロダクト</th><th>削減工数</th><th>純削減</th><th>接続プロセス</th><th>標準化される記録</th></tr>
+          </thead>
+          <tbody>
+            ${products.map((item) => `
+              <tr>
+                <td><strong>${item.name}</strong><span class="muted-text">${item.category}</span></td>
+                <td>${(item.beforeMonths - item.afterMonths).toFixed(1)}人月 / 年</td>
+                <td>${Math.round(productBeforeCost(item) - productAfterCost(item)).toLocaleString("ja-JP")}万円 / 年</td>
+                <td>${item.processes.join(" / ")}</td>
+                <td>${item.records.join(" / ")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="explanation-section">
+        <h4>ポスチャ改善への接続</h4>
+        <div class="design-chip-grid">
+          ${unique(products.flatMap((item) => item.posture)).map((label) => `<span>${label}</span>`).join("")}
+        </div>
+        <p class="table-note">工数削減だけでなく、記録・証跡・判断ログを標準化できるプロダクトほど、NIST Lvの維持と監査説明に効きます。</p>
+      </div>
+    </section>
+  `;
+}
+
+function drawNistLevelBridge(canvas, scenario, cascade, rows) {
+  const { ctx, width, height } = setupCanvas(canvas);
+  if (width < 180 || height < 140) return;
+  ctx.clearRect(0, 0, width, height);
+  const impactedControls = cascade.layers
+    .flatMap((layer) => layer.nodes)
+    .filter((node) => node.label.startsWith("A."));
+  const direct = impactedControls.filter((node) => node.status === "direct").slice(0, 4);
+  const cascaded = impactedControls.filter((node) => node.status === "cascade").slice(0, 5);
+  const nistItems = rows.slice(0, 5);
+  const columns = [
+    {
+      title: "侵害起点",
+      color: "#dc2626",
+      items: [{ label: scenario.name, sub: scenario.category || "シナリオ" }]
+    },
+    {
+      title: "直接不成立ISMS",
+      color: "#dc2626",
+      items: direct.length ? direct.map((item) => ({ label: item.label, sub: controlShortText(item.label) })) : [{ label: "未影響", sub: "直接不成立なし" }]
+    },
+    {
+      title: "連鎖不成立ISMS",
+      color: "#f97316",
+      items: cascaded.length ? cascaded.map((item) => ({ label: item.label, sub: controlShortText(item.label) })) : [{ label: "未影響", sub: "連鎖不成立なし" }]
+    },
+    {
+      title: "NIST Lv低下",
+      color: "#7c3aed",
+      items: nistItems.length ? nistItems.map((item) => ({ label: item.label, sub: `Lv${item.currentLevel} / gap ${item.gap}` })) : [{ label: "未影響", sub: "Lv低下なし" }]
+    },
+    {
+      title: "ISMSで戻す設計",
+      color: "#16a34a",
+      items: nistLevelRequirements.slice(1).map((item) => ({ label: `Lv${item.level} ${item.name}`, sub: item.ismsDesign }))
+    }
+  ];
+  drawBridgeColumns(ctx, width, height, columns);
+}
+
+function drawBridgeColumns(ctx, width, height, columns) {
+  const padX = 20;
+  const top = 34;
+  const bottom = 22;
+  const colWidth = (width - padX * 2) / columns.length;
+  columns.forEach((column, colIndex) => {
+    const centerX = padX + colWidth * colIndex + colWidth / 2;
+    ctx.fillStyle = colors.ink;
+    ctx.font = "800 12px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText(column.title, centerX, 18);
+    const gap = Math.min(58, Math.max(42, (height - top - bottom) / Math.max(column.items.length, 1)));
+    const startY = top + Math.max(0, (height - top - bottom - gap * column.items.length) / 2) + gap / 2;
+    column.items.forEach((item, rowIndex) => {
+      const y = startY + rowIndex * gap;
+      drawBridgeCard(ctx, centerX, y, Math.min(126, colWidth - 14), item, column.color);
+    });
+  });
+  columns.slice(0, -1).forEach((column, colIndex) => {
+    const nextColumn = columns[colIndex + 1];
+    const fromX = padX + colWidth * colIndex + colWidth / 2 + Math.min(63, (colWidth - 14) / 2);
+    const toX = padX + colWidth * (colIndex + 1) + colWidth / 2 - Math.min(63, (colWidth - 14) / 2);
+    const fromItems = column.items;
+    const toItems = nextColumn.items;
+    const fromGap = Math.min(58, Math.max(42, (height - top - bottom) / Math.max(fromItems.length, 1)));
+    const toGap = Math.min(58, Math.max(42, (height - top - bottom) / Math.max(toItems.length, 1)));
+    const fromStart = top + Math.max(0, (height - top - bottom - fromGap * fromItems.length) / 2) + fromGap / 2;
+    const toStart = top + Math.max(0, (height - top - bottom - toGap * toItems.length) / 2) + toGap / 2;
+    const count = Math.min(Math.max(fromItems.length, toItems.length), 5);
+    for (let index = 0; index < count; index++) {
+      const fromY = fromStart + (index % fromItems.length) * fromGap;
+      const toY = toStart + (index % toItems.length) * toGap;
+      arrow(ctx, { x: fromX, y: fromY }, { x: toX, y: toY }, colIndex < 2 ? "#f97316" : "#64748b");
+    }
+  });
+}
+
+function drawBridgeCard(ctx, x, y, width, item, color) {
+  const height = 38;
+  ctx.fillStyle = rgba(color, 0.1);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.3;
+  roundRect(ctx, x - width / 2, y - height / 2, width, height, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x - width / 2 + 12, y, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#172033";
+  ctx.font = "800 11px system-ui";
+  ctx.textAlign = "center";
+  ctx.fillText(truncate(item.label, 16), x + 6, y - 3);
+  ctx.fillStyle = "#64748b";
+  ctx.font = "700 9px system-ui";
+  ctx.fillText(truncate(item.sub || "", 18), x + 6, y + 11);
+}
+
+function drawProductSavingsBars(canvas, products) {
+  const { ctx, width, height } = setupCanvas(canvas);
+  if (width < 180 || height < 120) return;
+  ctx.clearRect(0, 0, width, height);
+  if (!products.length) {
+    ctx.fillStyle = "#64748b";
+    ctx.font = "700 14px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("プロダクトを選択してください", width / 2, height / 2);
+    return;
+  }
+  const rows = products.map((item) => ({
+    label: item.name,
+    before: productBeforeCost(item),
+    afterLabor: productAfterLaborCost(item),
+    tool: item.toolCost,
+    net: productBeforeCost(item) - productAfterCost(item),
+    months: item.beforeMonths - item.afterMonths
+  }));
+  const totals = summarizeProductSavings(products);
+  drawSavingsLegend(ctx, 18, 18);
+  drawAggregateSavingsComparison(ctx, width, totals);
+  drawProductContributionBars(ctx, width, height, rows);
+}
+
+function drawAggregateSavingsComparison(ctx, width, totals) {
+  const labelLeft = width < 620 ? 112 : 148;
+  const right = width < 620 ? 76 : 100;
+  const barWidth = Math.max(80, width - labelLeft - right);
+  const max = Math.max(totals.beforeCost, totals.afterCost, 1);
+  const yBefore = 58;
+  const yAfter = 99;
+  const barHeight = 18;
+  ctx.textBaseline = "middle";
+  drawAggregateSavingsRow(ctx, {
+    label: "Before",
+    value: totals.beforeCost,
+    max,
+    x: labelLeft,
+    y: yBefore,
+    width: barWidth,
+    height: barHeight,
+    segments: [{ value: totals.beforeCost, color: "#2563eb" }]
+  });
+  drawAggregateSavingsRow(ctx, {
+    label: "After",
+    value: totals.afterCost,
+    max,
+    x: labelLeft,
+    y: yAfter,
+    width: barWidth,
+    height: barHeight,
+    segments: [
+      { value: totals.afterCost - totals.productCost, color: "#16a34a" },
+      { value: totals.productCost, color: "#f59e0b" }
+    ]
+  });
+  const savingRate = totals.beforeCost ? Math.round(totals.netSaving / totals.beforeCost * 100) : 0;
+  const calloutX = Math.min(width - 164, labelLeft + Math.max(10, barWidth * totals.afterCost / max) + 14);
+  const calloutY = 124;
+  ctx.fillStyle = totals.netSaving >= 0 ? "#ecfdf5" : "#fff1f2";
+  ctx.strokeStyle = totals.netSaving >= 0 ? "#86efac" : "#fca5a5";
+  ctx.lineWidth = 1;
+  roundRect(ctx, calloutX, calloutY, 148, 36, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = totals.netSaving >= 0 ? "#166534" : "#991b1b";
+  ctx.font = "800 13px system-ui";
+  ctx.textAlign = "center";
+  ctx.fillText(`純削減 ${formatManYen(totals.netSaving)}`, calloutX + 74, calloutY + 14);
+  ctx.fillStyle = "#64748b";
+  ctx.font = "700 10px system-ui";
+  ctx.fillText(`削減率 ${savingRate}%`, calloutX + 74, calloutY + 28);
+}
+
+function drawAggregateSavingsRow(ctx, options) {
+  ctx.fillStyle = "#172033";
+  ctx.font = "800 12px system-ui";
+  ctx.textAlign = "right";
+  ctx.fillText(options.label, options.x - 12, options.y + options.height / 2);
+  ctx.fillStyle = "#e2e8f0";
+  roundRect(ctx, options.x, options.y, options.width, options.height, 8);
+  ctx.fill();
+  let offset = 0;
+  options.segments.forEach((segment) => {
+    const segmentWidth = Math.max(0, options.width * segment.value / options.max);
+    ctx.fillStyle = segment.color;
+    roundRect(ctx, options.x + offset, options.y, segmentWidth, options.height, 8);
+    ctx.fill();
+    offset += segmentWidth;
+  });
+  ctx.fillStyle = "#172033";
+  ctx.font = "800 12px system-ui";
+  ctx.textAlign = "left";
+  ctx.fillText(formatManYen(options.value), options.x + options.width + 8, options.y + options.height / 2);
+}
+
+function drawProductContributionBars(ctx, width, height, rows) {
+  const startY = 178;
+  const labelLeft = width < 620 ? 118 : 154;
+  const right = width < 620 ? 82 : 108;
+  const available = Math.max(80, width - labelLeft - right);
+  const rowGap = Math.max(19, Math.min(34, (height - startY - 20) / rows.length));
+  const barHeight = Math.max(8, Math.min(12, rowGap * 0.48));
+  const maxNet = Math.max(...rows.map((item) => Math.abs(item.net)), 1);
+  ctx.fillStyle = colors.ink;
+  ctx.font = "800 12px system-ui";
+  ctx.textAlign = "left";
+  ctx.fillText("プロダクト別 純削減寄与", 18, startY - 20);
+  ctx.fillStyle = "#64748b";
+  ctx.font = "700 10px system-ui";
+  ctx.fillText("選択を変えると、この寄与バーと上段の合計削減が連動します", 18, startY - 6);
+  rows.forEach((row, index) => {
+    const y = startY + index * rowGap;
+    const barWidth = available * Math.abs(row.net) / maxNet;
+    const positive = row.net >= 0;
+    ctx.fillStyle = "#172033";
+    ctx.font = "700 12px system-ui";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(truncate(row.label, width < 620 ? 13 : 18), 14, y + barHeight / 2);
+    ctx.fillStyle = "#e2e8f0";
+    roundRect(ctx, labelLeft, y, available, barHeight, 6);
+    ctx.fill();
+    ctx.fillStyle = positive ? "#16a34a" : "#dc2626";
+    roundRect(ctx, labelLeft, y, barWidth, barHeight, 6);
+    ctx.fill();
+    ctx.fillStyle = positive ? "#166534" : "#991b1b";
+    ctx.font = "800 11px system-ui";
+    ctx.textAlign = "right";
+    ctx.fillText(formatManYen(row.net), width - 14, y + barHeight / 2);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "700 10px system-ui";
+    ctx.textAlign = "left";
+    ctx.fillText(`${row.months.toFixed(1)}人月減`, labelLeft + Math.min(available - 58, barWidth + 8), y + barHeight / 2);
+  });
+}
+
+function drawSavingsLegend(ctx, x = 18, y = 18) {
+  const items = [
+    ["Before人件費", "#2563eb"],
+    ["After人件費", "#16a34a"],
+    ["仮想プロダクト費", "#f59e0b"]
+  ];
+  ctx.textBaseline = "middle";
+  items.forEach(([label, color], index) => {
+    const itemX = x + index * 116;
+    ctx.fillStyle = color;
+    roundRect(ctx, itemX, y - 6, 12, 12, 4);
+    ctx.fill();
+    ctx.fillStyle = "#64748b";
+    ctx.font = "700 11px system-ui";
+    ctx.textAlign = "left";
+    ctx.fillText(label, itemX + 18, y);
+  });
+}
+
+function drawSavingsBar(ctx, x, y, available, totalWidth, segments, height) {
+  ctx.fillStyle = "#e2e8f0";
+  roundRect(ctx, x, y, available, height, 6);
+  ctx.fill();
+  let offset = 0;
+  segments.forEach((segment) => {
+    if (segment.width <= 0) return;
+    ctx.fillStyle = segment.color;
+    roundRect(ctx, x + offset, y, segment.width, height, 6);
+    ctx.fill();
+    offset += segment.width;
+  });
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 1;
+  roundRect(ctx, x, y, Math.max(1, totalWidth), height, 6);
+  ctx.stroke();
+}
+
+function controlShortText(control) {
+  const text = controlDescriptions[control] || "";
+  return text.replace(/。.*$/, "").slice(0, 24) || "成立条件を確認";
+}
+
+function truncate(value, limit) {
+  const text = String(value || "");
+  return text.length > limit ? `${text.slice(0, limit - 1)}…` : text;
+}
+
+function formatManYen(value) {
+  return `${Math.round(value).toLocaleString("ja-JP")}万円`;
 }
 
 function renderDecisionDemo() {
@@ -946,8 +1537,10 @@ function renderControlExplanation(cascade, active) {
   return `
     <section class="explanation-block">
       <h3>不成立となった管理策</h3>
+      <p class="table-note">直接不成立と連鎖不成立を合わせたすべてのISMS管理策から、NIST CSF / AI RMFサブカテゴリへの不成立影響を集計します。</p>
       ${renderControlTable("直接不成立", rows.filter((row) => row.status === "direct"))}
       ${renderControlTable("連鎖不成立", rows.filter((row) => row.status === "cascade"))}
+      ${renderFrameworkImpactTable(cascade.frameworkImpacts)}
     </section>
   `;
 }
@@ -969,6 +1562,30 @@ function renderControlTable(title, rows) {
               <td>${row.layer}</td>
               <td>${row.description}</td>
               <td>${row.source}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderFrameworkImpactTable(rows) {
+  if (!rows.length) return "";
+  return `
+    <div class="explanation-section">
+      <h4>NIST / AI RMFサブカテゴリ不成立</h4>
+      <table class="explanation-table">
+        <thead>
+          <tr><th>サブカテゴリ</th><th>影響ISMS数</th><th>不成立の起点</th><th>読み取り方</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map((row) => `
+            <tr>
+              <td><strong>${row.label}</strong></td>
+              <td>${row.sources.length}件</td>
+              <td>${row.sources.join(" / ")}</td>
+              <td>${row.sources.length >= 3 ? "複数ISMSから同時に支えられており、ここが落ちるとポスチャ影響が大きい。" : "関連ISMSの不成立により、この上位サブカテゴリも説明上は不成立として扱う。"}</td>
             </tr>
           `).join("")}
         </tbody>
@@ -1137,13 +1754,17 @@ function drawBreachChain(canvas, active) {
   ctx.clearRect(0, 0, width, height);
   const activeLower = unique(active.flatMap((item) => item.lower)).slice(0, 10);
   const activeProcesses = unique(active.flatMap((item) => item.processes)).slice(0, 6);
-  const activeFrameworks = unique(active.flatMap((item) => item.frameworks)).slice(0, 6);
   const cascade = buildIsmsCascade(active);
+  const frameworkNodes = cascade.frameworkImpacts.slice(0, 8).map((item) => ({
+    label: item.label,
+    status: "framework",
+    sources: item.sources
+  }));
   const columns = [
     { title: "下位トリガー", nodes: activeLower.map((label) => ({ label, status: "direct" })) },
     ...cascade.layers,
-    { title: "後続プロセス", nodes: activeProcesses.map((label) => ({ label, status: "cascade" })) },
-    { title: "上位ポスチャ", nodes: activeFrameworks.map((label) => ({ label, status: "cascade" })) }
+    { title: "NISTサブカテゴリ", nodes: frameworkNodes },
+    { title: "後続プロセス", nodes: activeProcesses.map((label) => ({ label, status: "cascade" })) }
   ];
   const xGap = width / Math.max(columns.length, 1);
   columns.forEach((column, col) => {
@@ -1167,7 +1788,8 @@ function drawBreachChain(canvas, active) {
       const toX = xGap * (col + 1) + xGap / 2 - 46;
       const fromY = 72 + row * Math.min(54, (height - 92) / Math.max(fromItems.length, 1));
       const toY = 72 + (row % Math.max(toItems.length, 1)) * Math.min(54, (height - 92) / Math.max(toItems.length, 1));
-      arrow(ctx, { x: fromX, y: fromY }, { x: toX, y: toY }, col < cascade.firstCascadeColumn ? "#cbd5e1" : "#f97316");
+      const isFrameworkColumn = columns[col + 1].title === "NISTサブカテゴリ";
+      arrow(ctx, { x: fromX, y: fromY }, { x: toX, y: toY }, isFrameworkColumn ? "#dc2626" : col < cascade.firstCascadeColumn ? "#cbd5e1" : "#f97316");
     });
   }
 }
@@ -1176,9 +1798,10 @@ function drawCascadeLegend(ctx, width) {
   const items = [
     ["直接不成立", "#dc2626"],
     ["連鎖不成立", "#f97316"],
+    ["NIST影響", "#7c3aed"],
     ["未影響", "#94a3b8"]
   ];
-  const startX = Math.max(18, width - 300);
+  const startX = Math.max(18, width - 396);
   items.forEach(([label, color], index) => {
     const x = startX + index * 96;
     ctx.fillStyle = color;
@@ -1195,29 +1818,51 @@ function drawCascadeLegend(ctx, width) {
 function buildIsmsCascade(active) {
   const directControls = new Set(unique(active.flatMap((item) => item.isms)));
   const directLayerIndexes = ismsCascadeLayers
-    .map((layer, index) => layer.controls.some((control) => directControls.has(control)) ? index : -1)
+    .map((layer, index) => layer.controls.some((control) => directControls.has(control)) && layer.controls.some((control) => control.startsWith("A.")) ? index : -1)
     .filter((index) => index >= 0);
   const firstImpactedLayer = directLayerIndexes.length ? Math.min(...directLayerIndexes) : -1;
-  const layers = ismsCascadeLayers.map((layer, index) => {
+  const ismsLayers = ismsCascadeLayers.filter((layer) => layer.controls.some((control) => control.startsWith("A.")));
+  const layers = ismsLayers.map((layer, index) => {
     const direct = layer.controls.filter((control) => directControls.has(control)).map((label) => ({ label, status: "direct" }));
     const cascaded = firstImpactedLayer >= 0 && index > firstImpactedLayer
-      ? layer.controls.filter((control) => !directControls.has(control)).slice(0, 4 - direct.length).map((label) => ({ label, status: "cascade" }))
+      ? layer.controls.filter((control) => !directControls.has(control)).slice(0, Math.max(0, 4 - direct.length)).map((label) => ({ label, status: "cascade" }))
       : [];
     return { title: layer.title, nodes: [...direct, ...cascaded] };
   });
-  const impacted = layers.flatMap((layer) => layer.nodes).filter((node) => node.status !== "inactive");
+  const impacted = layers.flatMap((layer) => layer.nodes).filter((node) => node.status !== "inactive" && node.label.startsWith("A."));
+  const frameworkImpacts = buildFrameworkImpacts(impacted.map((node) => node.label), active);
   return {
     layers,
     firstCascadeColumn: firstImpactedLayer < 0 ? Number.MAX_SAFE_INTEGER : firstImpactedLayer,
     impactedLayerCount: layers.filter((layer) => layer.nodes.length).length,
-    impactedControlCount: impacted.length
+    impactedControlCount: impacted.length,
+    frameworkImpacts
   };
+}
+
+function buildFrameworkImpacts(impactedControls, active) {
+  const scenarioFrameworks = unique(active.flatMap((item) => item.frameworks));
+  const impactMap = impactedControls.reduce((map, control) => {
+    const targets = ismsToFrameworkImpact[control] || [];
+    targets.forEach((target) => {
+      if (!map.has(target)) map.set(target, new Set());
+      map.get(target).add(control);
+    });
+    return map;
+  }, new Map());
+  scenarioFrameworks.forEach((framework) => {
+    if (!impactMap.has(framework)) impactMap.set(framework, new Set(["シナリオ定義"]));
+  });
+  return [...impactMap.entries()]
+    .map(([label, sources]) => ({ label, sources: [...sources] }))
+    .sort((a, b) => b.sources.length - a.sources.length || a.label.localeCompare(b.label, "ja"));
 }
 
 function drawCascadeNode(ctx, node) {
   const paletteByStatus = {
     direct: { fill: "#fee2e2", border: "#dc2626", dot: "#dc2626", text: "#7f1d1d" },
     cascade: { fill: "#fffbeb", border: "#f97316", dot: "#f97316", text: "#78350f" },
+    framework: { fill: "#f3e8ff", border: "#7c3aed", dot: "#7c3aed", text: "#4c1d95" },
     inactive: { fill: "#f8fafc", border: "#cbd5e1", dot: "#94a3b8", text: "#64748b" }
   };
   const style = paletteByStatus[node.status] || paletteByStatus.inactive;

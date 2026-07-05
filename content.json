@@ -11,11 +11,11 @@
     },
     {
       "title": "管理策から成立条件へ",
-      "body": "ISMS管理策を中層に置き、OWASP、NIST CSF、NIST AI RMF、Pマーク、SCS評価制度、公的基準を相互参照します。"
+      "body": "ISMS管理策を中層に置き、OWASP、NIST CSF、NIST AI RMF、Pマーク、SCS評価制度、公的基準を相互参照し、5段階ポスチャ評価へ接続します。"
     },
     {
       "title": "未決定理由を投資判断へ",
-      "body": "決定、未決定、未決定理由を記録し、人的・組織的・プロセス的・財務的な制約として経営判断に渡します。"
+      "body": "決定、未決定、未決定理由を記録し、プロセス追加や仮想セキュリティプロダクトによる工数削減・ポスチャ改善へ接続します。"
     }
   ],
   "article": [
@@ -83,17 +83,41 @@
       "id": "cve-posture-impact",
       "number": "06",
       "heading": "侵害パスとポスチャ低下",
-      "summary": "CVEや侵害イベントを起点に、下位フレームワーク未成立、ISMS未成立、上位フレームワーク未成立へ連鎖させ、CSFやAI RMFのポスチャ低下を説明します。",
+      "summary": "CVEや侵害イベントを起点に、下位フレームワーク未成立、ISMS未成立、上位フレームワーク未成立へ連鎖させ、CSFやAI RMFのポスチャ低下を説明します。直接不成立と連鎖不成立を分け、すべての不成立ISMSからNISTサブカテゴリ影響を集計します。",
       "image": "assets/diagrams/06-cve-posture-impact.png",
       "points": [
         "ID侵害、検知不備、クラウド設定不備などのストーリーを用意する",
-        "ISMS成立条件の欠落を侵害経路として扱う",
+        "ISMS成立条件の欠落を侵害経路として扱い、上位サブカテゴリへ投影する",
         "ポスチャ低下をレーダーチャートで前後比較する"
       ]
     },
     {
-      "id": "commercial-proposal",
+      "id": "isms-nist-level",
       "number": "07",
+      "heading": "ISMS連鎖性とNIST Lv接続",
+      "summary": "NIST CSF / AI RMFの最終評価を5段階で説明するため、Lv5から逆算してISMSに必要な成立条件、RACIV、証跡、KPI/KRI、未決定理由、改善アクションを定義します。",
+      "image": "assets/diagrams/06-cve-posture-impact.png",
+      "points": [
+        "直接不成立ISMSと連鎖不成立ISMSを分けて表示する",
+        "NISTサブカテゴリごとに現在Lv、Lv5との差、復旧条件を説明する",
+        "管理策項番だけでなく、成立に必要な設計情報を提示する"
+      ]
+    },
+    {
+      "id": "product-savings-model",
+      "number": "08",
+      "heading": "仮想セキュリティプロダクト削減モデル",
+      "summary": "MDR、EDR、MDM、CSPM、GRCなどの仮想プロダクトを、既存プロセス・記録類・ポスチャカテゴリへ接続し、工数削減と費用対効果を説明します。",
+      "image": "assets/diagrams/07-commercial-proposal.png",
+      "points": [
+        "Before人件費、After人件費、仮想プロダクト費を分けて表示する",
+        "削減されるプロセスと標準化される記録類を表で説明する",
+        "工数削減だけでなく、証跡標準化とNIST Lv維持への効き方を示す"
+      ]
+    },
+    {
+      "id": "commercial-proposal",
+      "number": "09",
       "heading": "経営判断と提案利用",
       "summary": "未決定理由、プロセス追加、役割追加、コスト変化、ポスチャ改善を同じ画面で見せることで、経営資源の割り当て判断に使える提案資料へ変換します。",
       "image": "assets/diagrams/07-commercial-proposal.png",

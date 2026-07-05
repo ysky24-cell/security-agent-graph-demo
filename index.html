@@ -19,6 +19,8 @@
         <button class="tab-button" data-tab="graph">セキュリティ組織グラフ</button>
         <button class="tab-button" data-tab="demo-cost">工数算出</button>
         <button class="tab-button" data-tab="demo-breach">侵害パス</button>
+        <button class="tab-button" data-tab="demo-isms-nist">ISMS連鎖とNIST Lv</button>
+        <button class="tab-button" data-tab="demo-product-savings">プロダクト削減</button>
         <button class="tab-button" data-tab="demo-executive">経営判断</button>
         <button class="tab-button" data-tab="checklist">公開前確認</button>
       </nav>
@@ -94,7 +96,8 @@
             <ul class="compact-list">
               <li>概要画像を見切れない表示へ変更</li>
               <li>セキュリティ組織グラフを概要の右へ配置</li>
-              <li>侵害シナリオとプロセス分類を拡張</li>
+              <li>ISMS連鎖からNIST Lvへ逆算するデモを追加</li>
+              <li>仮想セキュリティプロダクトの工数削減モデルを追加</li>
             </ul>
           </div>
         </aside>
@@ -172,10 +175,75 @@
       </div>
     </section>
 
-    <section id="demo-executive" class="tab-panel">
+    <section id="demo-isms-nist" class="tab-panel">
       <div class="container demo-layout">
         <div class="section-heading">
           <p class="eyebrow">Demo 03</p>
+          <h1>ISMS連鎖性とNIST Lv接続</h1>
+          <p class="section-lead">ISMS管理策の直接不成立・連鎖不成立を、NIST CSF / AI RMFサブカテゴリの5段階レベルへ変換します。どのISMS管理策を成立させると、どのNIST Lvが戻るのかを説明するためのデモです。</p>
+        </div>
+        <div id="nistScenarioSelector" class="scenario-switch-grid compact" aria-label="ISMS連鎖シナリオ"></div>
+        <div class="demo-grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Reverse Design</p>
+                <h2>5段階評価からISMSへ逆算</h2>
+              </div>
+            </div>
+            <div id="nistLevelSummary" class="metric-grid"></div>
+            <canvas id="nistLevelCanvas" class="chain-canvas compact" aria-label="ISMSからNISTレベルへの接続図"></canvas>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">NIST Level</p>
+                <h2>サブカテゴリ別Lv低下と復旧条件</h2>
+              </div>
+            </div>
+            <div id="nistLevelExplanation" class="explanation-table-wrap"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo-product-savings" class="tab-panel">
+      <div class="container demo-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Demo 04</p>
+          <h1>仮想セキュリティプロダクトの工数削減モデル</h1>
+          <p class="section-lead">MDR、EDR、MDM、CSPMなどの仮想プロダクトを選択し、どのプロセス工数が減り、どの記録・証跡が標準化されるかを確認します。費用はプロセス改善分の説明用概算です。</p>
+        </div>
+        <div id="productSavingsSelector" class="product-grid" aria-label="仮想セキュリティプロダクト選択"></div>
+        <div class="demo-grid two">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Effort Reduction</p>
+                <h2>プロセス工数と費用の削減</h2>
+              </div>
+            </div>
+            <div id="productSavingsSummary" class="metric-grid"></div>
+            <canvas id="productSavingsCanvas" class="chart-canvas tall" aria-label="プロダクト別工数削減グラフ"></canvas>
+            <p class="calc-note">算出注記: Beforeは手動運用・証跡探索・個別判断を含むプロセス工数、Afterは仮想プロダクトにより自動化・標準化された後の工数です。純削減効果は、Before人件費からAfter人件費と仮想プロダクト費を差し引いた説明用概算です。実価格、外部委託費、既存契約費は顧客別に補正します。</p>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Connection Model</p>
+                <h2>削減されるプロセスと証跡</h2>
+              </div>
+            </div>
+            <div id="productSavingsExplanation" class="explanation-table-wrap"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo-executive" class="tab-panel">
+      <div class="container demo-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Demo 05</p>
           <h1>経営判断と投資効果</h1>
           <p class="section-lead">代表プロセスをクリックすると詳細プロセスがまとめてON/OFFされ、詳細プロセスをクリックすると個別にON/OFFできます。追加役割、年間費用、CSF / AI RMF改善を連動表示します。</p>
         </div>
@@ -222,6 +290,6 @@
       <span>Demo data generated from security organization structure.</span>
     </div>
   </footer>
-  <script src="./app.js?v=20260609-node-cost-detail"></script>
+  <script src="./app.js?v=20260614-security-demo-product-savings-graph"></script>
 </body>
 </html>
